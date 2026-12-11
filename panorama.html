@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panorama Estratégico · ENE–ABR 2027 | Aldo Pérez Villanueva</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO Y PALETA FUNCIONAL (4 EJES)
+       ========================================================================== */
+    :root {
+      --bg-app: #090d16;
+      --bg-card: #111827;
+      --bg-card-hover: #162033;
+      --bg-subtle: #0d1320;
+      --border-color: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      /* 4 Colores Funcionales */
+      --c-utsjr: #38bdf8;
+      --c-utsjr-bg: rgba(56, 189, 248, 0.12);
+      --c-eng: #10b981;
+      --c-eng-bg: rgba(16, 185, 129, 0.12);
+      --c-stoic: #f59e0b;
+      --c-stoic-bg: rgba(245, 158, 11, 0.12);
+      --c-biz: #a855f7;
+      --c-biz-bg: rgba(168, 85, 247, 0.12);
+
+      --c-free: #2dd4bf;
+      --c-free-bg: rgba(45, 212, 191, 0.09);
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-subtle: #e2e8f0;
+      --border-color: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+
+      --c-utsjr: #0284c7;
+      --c-utsjr-bg: rgba(2, 132, 199, 0.1);
+      --c-eng: #059669;
+      --c-eng-bg: rgba(5, 150, 105, 0.1);
+      --c-stoic: #d97706;
+      --c-stoic-bg: rgba(217, 119, 6, 0.1);
+      --c-biz: #7e22ce;
+      --c-biz-bg: rgba(126, 34, 206, 0.1);
+      --c-free: #0d9488;
+      --c-free-bg: rgba(13, 148, 136, 0.08);
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    /* ==========================================================================
+       2. RESET Y ESTRUCTURA BENTO COMPACTA
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.35;
+      min-height: 100vh;
+      padding: 12px 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       3. HEADER COMPACTO + CITA ESTOICA
+       ========================================================================== */
+    .topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-term {
+      background: var(--c-utsjr-bg);
+      color: var(--c-utsjr);
+      border: 1px solid var(--c-utsjr);
+      font-size: 0.7rem;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .stoic-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--c-stoic-bg);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: var(--radius-md);
+      padding: 6px 12px;
+      min-width: 0;
+    }
+
+    .stoic-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .quote-cat-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .quote-cat-btn.active {
+      background: var(--c-stoic);
+      color: #090d16;
+      border-color: var(--c-stoic);
+    }
+
+    .stoic-quote-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .stoic-quote-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .stoic-quote {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stoic-author {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--c-stoic);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clock-box {
+      text-align: right;
+      padding-right: 8px;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .clock-time {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .clock-date {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .btn-icon {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    /* ==========================================================================
+       5. CUERPO PRINCIPAL ASIMÉTRICO (54% / 46%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-label {
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    /* KPI 1: Carga UTSJR */
+    .kpi-load-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-big {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--c-utsjr);
+    }
+
+    .kpi-pill {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--c-utsjr-bg);
+      color: var(--c-utsjr);
+      font-weight: 600;
+    }
+
+    .kpi-subline {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* KPI 2: Foco Activo 1+1 */
+    .focus-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .focus-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .focus-row input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .focus-row input::placeholder {
+      color: var(--text-dim);
+    }
+
+    /* KPI 3: Pulso de Constancia */
+    .habits-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .habit-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .habit-name {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .habit-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .habit-count {
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .habit-btns button {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .habit-btns button:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       5. CUERPO PRINCIPAL ASIMÉTRICO (58% / 42%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    /* Columna Izquierda: Radar Horario */
+    .radar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .day-tab {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .day-tab.active {
+      background: var(--c-utsjr-bg);
+      border-color: var(--c-utsjr);
+      color: var(--c-utsjr);
+    }
+
+    .day-tab.is-today::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--c-stoic);
+    }
+
+    .shift-summary {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Barra visual de 24h compacta */
+    .day-strip-wrap {
+      margin-bottom: 8px;
+    }
+
+    .day-strip {
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border-color);
+    }
+
+    .strip-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .strip-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }
+
+    /* Lista cronológica del día */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 235px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .slot-item {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--border-strong);
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.78rem;
+    }
+
+    .slot-item.type-class {
+      border-left-color: var(--c-utsjr);
+    }
+
+    .slot-item.type-mgmt {
+      border-left-color: #60a5fa;
+      opacity: 0.92;
+    }
+
+    .slot-item.type-free {
+      border-left-color: var(--c-free);
+      background: var(--c-free-bg);
+    }
+
+    .slot-item.type-personal {
+      border-left-color: var(--c-stoic);
+    }
+
+    .slot-item.now-active {
+      outline: 1.5px solid var(--c-stoic);
+      background: var(--bg-card-hover);
+    }
+
+    .slot-time {
+      font-weight: 700;
+      font-size: 0.74rem;
+      color: var(--text-main);
+    }
+
+    .slot-title {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .slot-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .slot-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .tag-class { background: var(--c-utsjr-bg); color: var(--c-utsjr); }
+    .tag-mgmt { background: rgba(96, 165, 250, 0.12); color: #60a5fa; }
+    .tag-free { background: var(--c-free-bg); color: var(--c-free); border: 1px solid rgba(45, 212, 191, 0.3); }
+    .tag-personal { background: var(--c-stoic-bg); color: var(--c-stoic); }
+
+    /* Indicador de Energía y Recuperación */
+    .energy-bar {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .energy-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .energy-btn {
+      width: 24px;
+      height: 22px;
+      border-radius: 5px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .energy-btn.selected {
+      background: var(--c-eng-bg);
+      border-color: var(--c-eng);
+      color: var(--c-eng);
+    }
+
+    .energy-tip {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      flex: 1;
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       6. COLUMNA DERECHA: TABLERO DE 4 EJES Y SIGUIENTE PASO FÍSICO
+       ========================================================================== */
+    .axis-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .axis-tab {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .axis-tab.active[data-axis="all"] {
+      border-color: var(--text-main);
+      color: var(--text-main);
+    }
+    .axis-tab.active[data-axis="utsjr"] {
+      background: var(--c-utsjr-bg);
+      border-color: var(--c-utsjr);
+      color: var(--c-utsjr);
+    }
+    .axis-tab.active[data-axis="eng"] {
+      background: var(--c-eng-bg);
+      border-color: var(--c-eng);
+      color: var(--c-eng);
+    }
+    .axis-tab.active[data-axis="stoic"] {
+      background: var(--c-stoic-bg);
+      border-color: var(--c-stoic);
+      color: var(--c-stoic);
+    }
+    .axis-tab.active[data-axis="biz"] {
+      background: var(--c-biz-bg);
+      border-color: var(--c-biz);
+      color: var(--c-biz);
+    }
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 225px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .proj-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .proj-card[data-axis="utsjr"] { border-left-color: var(--c-utsjr); }
+    .proj-card[data-axis="eng"] { border-left-color: var(--c-eng); }
+    .proj-card[data-axis="stoic"] { border-left-color: var(--c-stoic); }
+    .proj-card[data-axis="biz"] { border-left-color: var(--c-biz); }
+
+    .proj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .proj-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .proj-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .status-badge[data-status="Activo"] { color: var(--c-eng); border-color: rgba(16, 185, 129, 0.4); }
+    .status-badge[data-status="Hito cercano"] { color: var(--c-stoic); border-color: rgba(245, 158, 11, 0.4); }
+    .status-badge[data-status="En pausa"] { color: var(--text-dim); }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .progress-slider {
+      flex: 1;
+      height: 5px;
+      accent-color: var(--c-utsjr);
+      cursor: pointer;
+    }
+
+    .proj-card[data-axis="eng"] .progress-slider { accent-color: var(--c-eng); }
+    .proj-card[data-axis="stoic"] .progress-slider { accent-color: var(--c-stoic); }
+    .proj-card[data-axis="biz"] .progress-slider { accent-color: var(--c-biz); }
+
+    .progress-val {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 32px;
+      text-align: right;
+    }
+
+    .next-step-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+    }
+
+    .next-step-prefix {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .next-step-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       6B. MÓDULOS COMPACTOS: ALARMAS, SALUD MATUTINA, IDEAS DISRUPTIVAS Y NOTAS
+       ========================================================================== */
+    .alarm-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .alarm-add-row {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .mini-input, .mini-select {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 4px 7px;
+      font-size: 0.74rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .alarm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 112px;
+      overflow-y: auto;
+    }
+
+    .alarm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.74rem;
+    }
+
+    .alarm-row.is-sync {
+      border-left: 3px solid var(--c-utsjr);
+    }
+
+    .alarm-row.is-manual {
+      border-left: 3px solid var(--c-stoic);
+    }
+
+    .alarm-row.disabled {
+      opacity: 0.5;
+    }
+
+    .sub-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Salud & Rutina Matutina */
+    .routine-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 145px;
+      overflow-y: auto;
+      margin-bottom: 6px;
+    }
+
+    .routine-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 4px 7px;
+      font-size: 0.73rem;
+    }
+
+    .routine-item label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .routine-item.done span {
+      text-decoration: line-through;
+      color: var(--text-dim);
+    }
+
+    /* Ideas y Datos Disruptivos por Asignatura */
+    .disruptive-box {
+      background: var(--c-eng-bg);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      font-size: 0.73rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.32;
+    }
+
+    .idea-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 75px;
+      overflow-y: auto;
+    }
+
+    .idea-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 3px 7px;
+      font-size: 0.71rem;
+    }
+
+    /* ==========================================================================
+       7. FILA INFERIOR: BITÁCORA ESTOICO-BÍBLICA + NOTAS RÁPIDAS
+       ========================================================================== */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 10px;
+    }
+
+    .journal-card {
+      padding: 10px 14px;
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .journal-field {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 6px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .journal-field label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--c-stoic);
+    }
+
+    .journal-field input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 54px;
+      max-height: 82px;
+      resize: vertical;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 6px 9px;
+      color: var(--text-main);
+      font-size: 0.77rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .note-tab {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .note-tab.active {
+      border-color: var(--c-biz);
+      color: var(--c-biz);
+      background: var(--c-biz-bg);
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .journal-field {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .journal-field label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--c-stoic);
+    }
+
+    .journal-field input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.79rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       8. MODAL DE CONFIRMACIÓN Y TOAST (SIN ALERT/CONFIRM NATIVOS)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--c-eng);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow-card);
+    }
+
+    .modal-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* ==========================================================================
+       9. RESPONSIVE (MÓVIL Y TABLET)
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .stoic-quote {
+        white-space: normal;
+      }
+      .header-actions {
+        justify-content: space-between;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .main-grid, .bottom-grid, .sub-split-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-list, .projects-list, .alarm-list, .routine-list {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .journal-grid {
+        grid-template-columns: 1fr;
+      }
+      .slot-item {
+        grid-template-columns: 82px 1fr;
+      }
+      .slot-tag {
+        grid-column: 2;
+        justify-self: start;
+      }
+      .habits-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== 1. BARRA SUPERIOR ==================== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">
+          <span>PANORAMA ESTRATÉGICO</span>
+          <span class="badge-term mono">ENE–ABR 2027</span>
+        </div>
+        <div class="brand-sub">Aldo Pérez Villanueva · Ing. en Energía y Desarrollo Sostenible · UTSJR</div>
+      </div>
+
+      <div class="stoic-banner">
+        <div class="stoic-quote-wrap">
+          <div id="stoicQuote" class="stoic-quote">«No nos afecta lo que nos sucede, sino lo que nos decimos acerca de lo que nos sucede.»</div>
+          <div id="stoicAuthor" class="stoic-author">Epicteto · Enquiridión</div>
+        </div>
+        <div class="stoic-controls">
+          <button class="quote-cat-btn active" data-qcat="all">Todo</button>
+          <button class="quote-cat-btn" data-qcat="estoico">Estoico</button>
+          <button class="quote-cat-btn" data-qcat="biblico">Bíblico</button>
+          <button class="quote-cat-btn" data-qcat="fusion">Fusión</button>
+          <button id="btnNextQuote" class="btn-icon" title="Siguiente reflexión">↻</button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="clock-box">
+          <div id="liveClock" class="clock-time mono">00:00:00</div>
+          <div id="liveDate" class="clock-date">—</div>
+        </div>
+        <button id="btnTheme" class="btn-icon" title="Cambiar tema">🌓</button>
+        <button id="btnExport" class="btn-icon" title="Exportar JSON">⬇ JSON</button>
+        <button id="btnImport" class="btn-icon" title="Importar JSON">⬆ JSON</button>
+        <input id="fileImport" type="file" accept="application/json" style="display:none;" />
+        <button id="btnReset" class="btn-icon" title="Restaurar valores iniciales">↺ Reset</button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. FILA DE 3 KPIS COMPACTOS ==================== -->
+    <section class="kpi-grid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px;">
+      <article class="card">
+        <div class="card-label">
+          <span>Carga Institucional UTSJR</span>
+          <span id="todayClassPill" class="kpi-pill mono">Verificando...</span>
+        </div>
+        <div class="kpi-load-main">
+          <span class="kpi-big mono">40 h/sem</span>
+          <span style="font-size:0.74rem; color:var(--text-muted);">23h clase/tut · 17h gestión/PRODEP</span>
+        </div>
+        <div class="kpi-subline mono">
+          <span id="todayShiftInfo">Entrada hoy: —</span>
+          <span id="todayExitInfo">Salida: —</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-label">
+          <span>Foco Activo del Día (Regla 1+1)</span>
+          <span style="font-size:0.65rem;">Autoguardado</span>
+        </div>
+        <div class="focus-inputs">
+          <div class="focus-row">
+            <span class="dot" style="background:var(--c-utsjr);"></span>
+            <input id="focusAcademic" type="text" placeholder="1 prioridad académica o técnica..." />
+          </div>
+          <div class="focus-row">
+            <span class="dot" style="background:var(--c-stoic);"></span>
+            <input id="focusExternal" type="text" placeholder="1 prioridad externa (canal / negocio / trámite)..." />
+          </div>
+        </div>
+      </article>
+
+      <!-- KPI 3: Pulso de Constancia & Salud -->
+      <article class="card">
+        <div class="card-label">
+          <span>Pulso Semanal & Salud AM</span>
+          <span id="morningBadge" class="mono" style="color: var(--c-eng);">Rutina 0/4</span>
+        </div>
+        <div class="habits-row" id="habitsContainer"></div>
+      </article>
+    </section>
+
+    <!-- ==================== 3. CUERPO PRINCIPAL ASIMÉTRICO ==================== -->
+    <section class="main-grid">
+      <!-- Columna Izquierda: Radar Horario + Alarmas Sincronizadas -->
+      <div class="col-stack">
+        <article class="card">
+          <div class="card-label">
+            <span>Radar Semanal de Carga Real y Ventanas Libres</span>
+            <span id="selectedDaySummary" class="mono" style="color: var(--c-free);">—</span>
+          </div>
+
+          <div class="radar-header">
+            <div class="day-tabs" id="dayTabs"></div>
+            <div id="shiftBadge" class="shift-summary mono">Entrada — · Salida —</div>
+          </div>
+
+          <div class="day-strip-wrap">
+            <div class="day-strip" id="dayStrip"></div>
+            <div class="strip-legend mono">
+              <span>08:00</span>
+              <span>12:00</span>
+              <span>16:00</span>
+              <span>20:00</span>
+              <span>22:00</span>
+            </div>
+          </div>
+
+          <div class="timeline-list" id="timelineList"></div>
+
+          <div class="energy-bar">
+            <div class="energy-controls">
+              <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted);">Energía hoy:</span>
+              <div id="energyButtons" style="display: flex; gap: 4px;"></div>
+            </div>
+            <div id="energyTip" class="energy-tip">Selecciona tu nivel de energía para ajustar el ritmo.</div>
+          </div>
+        </article>
+
+        <!-- Módulo Compacto de Alarmas Sincronizadas + Manuales -->
+        <article class="card">
+          <div class="card-label">
+            <span>Alarmas (Sincronizadas UTSJR + Manuales)</span>
+            <div style="display:flex; align-items:center; gap:5px;">
+              <select id="alarmLeadSelect" class="mini-select" style="padding:2px 5px; font-size:0.68rem;" title="Anticipación para clases">
+                <option value="10">10m antes</option>
+                <option value="15">15m antes</option>
+                <option value="0">Hora exacta</option>
+              </select>
+              <button id="btnToggleSound" class="btn-icon" style="padding:2px 6px; font-size:0.68rem;">🔔 Activo</button>
+              <button id="btnTestAlarm" class="btn-icon" style="padding:2px 6px; font-size:0.68rem;" title="Probar tono">♪</button>
+            </div>
+          </div>
+
+          <div class="alarm-add-row">
+            <input id="newAlarmTime" type="time" class="mini-input mono" value="07:30" />
+            <input id="newAlarmLabel" type="text" class="mini-input" placeholder="Nueva alarma manual (ej. Rutina AM / Llamada)..." />
+            <button id="btnAddAlarm" class="btn-icon" style="color:var(--c-stoic); border-color:var(--c-stoic);">+ Alarma</button>
+          </div>
+
+          <div class="alarm-list" id="alarmList"></div>
+        </article>
+      </div>
+
+      <!-- Columna Derecha: Tablero de 4 Ejes + Salud Matutina + Ideas Asignatura -->
+      <div class="col-stack">
+        <article class="card">
+          <div class="card-label">
+            <span>Ejes Estratégicos y Siguiente Paso Físico</span>
+            <span style="font-size: 0.65rem;">Clic para editar paso</span>
+          </div>
+
+          <div class="axis-tabs" id="axisTabs">
+            <button class="axis-tab active" data-axis="all">Todos (12)</button>
+            <button class="axis-tab" data-axis="utsjr"><span class="dot" style="background:var(--c-utsjr)"></span>UTSJR</button>
+            <button class="axis-tab" data-axis="eng"><span class="dot" style="background:var(--c-eng)"></span>Ing/Tech</button>
+            <button class="axis-tab" data-axis="stoic"><span class="dot" style="background:var(--c-stoic)"></span>Estoico/Bíb</button>
+            <button class="axis-tab" data-axis="biz"><span class="dot" style="background:var(--c-biz)"></span>Negocios</button>
+          </div>
+
+          <div class="projects-list" id="projectsList"></div>
+        </article>
+
+        <!-- Sub-fila derecha: Salud Matutina + Datos Disruptivos Asignatura -->
+        <div class="sub-split-grid">
+          <!-- Salud & Rutina Matutina -->
+          <article class="card">
+            <div class="card-label">
+              <span>Salud & Rutina AM</span>
+              <button id="btnResetRoutine" class="btn-icon" style="padding:1px 6px; font-size:0.65rem;" title="Reiniciar checks de hoy">↺ Hoy</button>
+            </div>
+            <div class="routine-list" id="routineList"></div>
+            <div style="display:flex; gap:4px;">
+              <input id="newRoutineInput" type="text" class="mini-input" style="flex:1;" placeholder="Agregar hábito AM..." />
+              <button id="btnAddRoutine" class="btn-icon" style="padding:3px 7px;">+</button>
+            </div>
+          </article>
+
+          <!-- Ideas & Datos Disruptivos para Asignatura en Turno -->
+          <article class="card">
+            <div class="card-label">
+              <span>Asignatura: Dato Disruptivo</span>
+              <span id="subjectAutoTag" class="mono" style="font-size:0.64rem; color:var(--c-eng);">Auto</span>
+            </div>
+            <div style="display:flex; gap:4px; margin-bottom:5px;">
+              <select id="subjectSelect" class="mini-select" style="flex:1; font-weight:700;"></select>
+              <button id="btnNextFact" class="btn-icon" style="padding:3px 7px;" title="Otro dato disruptivo">↻</button>
+            </div>
+            <div id="disruptiveFactBox" class="disruptive-box"></div>
+            <div style="display:flex; gap:4px; margin-bottom:4px;">
+              <input id="newIdeaInput" type="text" class="mini-input" style="flex:1;" placeholder="Idea rápida para esta clase..." />
+              <button id="btnAddIdea" class="btn-icon" style="padding:3px 7px;">+</button>
+            </div>
+            <div class="idea-chips" id="subjectIdeasList"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FILA INFERIOR: BITÁCORA + NOTAS RÁPIDAS ==================== -->
+    <section class="bottom-grid">
+      <article class="card journal-card">
+        <div class="card-label">
+          <span>Bitácora Estoico-Bíblica de 3 Líneas</span>
+          <span id="journalDateLabel" class="mono" style="color: var(--c-stoic);">Hoy</span>
+        </div>
+        <div class="journal-grid">
+          <div class="journal-field">
+            <label for="jWin">1. Logro Concreto de Hoy</label>
+            <input id="jWin" type="text" placeholder="¿Qué quedó terminado o avanzó hoy?" />
+          </div>
+          <div class="journal-field">
+            <label for="jStoic">2. Principio Estoico / Bíblico Aplicado</label>
+            <input id="jStoic" type="text" placeholder="Dominio propio, fe o templanza hoy..." />
+          </div>
+          <div class="journal-field">
+            <label for="jTomorrow">3. Único Pendiente Crítico Mañana</label>
+            <input id="jTomorrow" type="text" placeholder="La primera acción clave de mañana..." />
+          </div>
+        </div>
+      </article>
+
+      <article class="card journal-card">
+        <div class="card-label">
+          <span>Notas Rápidas</span>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <button class="note-tab active" data-ncat="general">General</button>
+            <button class="note-tab" data-ncat="clase">Clase</button>
+            <button class="note-tab" data-ncat="proyectos">Proyectos</button>
+            <button id="btnCopyNote" class="btn-icon" style="padding:1px 6px; font-size:0.65rem;" title="Copiar nota">Copiar</button>
+          </div>
+        </div>
+        <textarea id="quickNotesArea" class="notes-area" placeholder="Apuntes volátiles, recordatorios rápidos, fórmulas o pendientes al vuelo..."></textarea>
+      </article>
+    </section>
+  </div>
+
+  <!-- Toast de notificación -->
+  <div id="toast" class="toast">Guardado</div>
+
+  <!-- Modal de confirmación para Reset -->
+  <div id="resetModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-title">¿Restaurar valores iniciales?</div>
+      <div class="modal-text">Se restablecerán tus focos, contadores, avances y bitácora a la plantilla base del cuatrimestre ENE–ABR 2027.</div>
+      <div class="modal-actions">
+        <button id="btnCancelReset" class="btn-icon">Cancelar</button>
+        <button id="btnConfirmReset" class="btn-icon" style="border-color: var(--c-stoic); color: var(--c-stoic);">Sí, restaurar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       DATOS MAESTROS: HORARIO EXACTO ENE–ABR 2027, SABIDURÍA Y ASIGNATURAS
+       ========================================================================== */
+    const STORAGE_KEY = "aldo_dashboard_2027A_v2";
+
+    const WISDOM_QUOTES = [
+      // Estoico
+      { cat: "estoico", text: "«No nos afecta lo que nos sucede, sino lo que nos decimos acerca de lo que nos sucede.»", author: "Epicteto · Enquiridión" },
+      { cat: "estoico", text: "«Concéntrate en hacer lo que tienes delante como si fuera la última acción de tu vida, libre de dispersión.»", author: "Marco Aurelio · Meditaciones II.5" },
+      { cat: "estoico", text: "«No es que tengamos poco tiempo, sino que perdemos mucho.»", author: "Séneca · Sobre la brevedad de la vida" },
+      { cat: "estoico", text: "«El impedimento para la acción hace avanzar la acción. Lo que se interpone en el camino se convierte en el camino.»", author: "Marco Aurelio · Meditaciones V.20" },
+      // Bíblico
+      { cat: "biblico", text: "«Sobre toda cosa guardada, guarda tu corazón; porque de él mana la vida.»", author: "Proverbios 4:23" },
+      { cat: "biblico", text: "«Enséñanos de tal modo a contar nuestros días, que traigamos al corazón sabiduría.»", author: "Salmos 90:12" },
+      { cat: "biblico", text: "«Todo lo que te viniere a la mano para hacer, hazlo según tus fuerzas.»", author: "Eclesiastés 9:10" },
+      { cat: "biblico", text: "«Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio.»", author: "2 Timoteo 1:7" },
+      // Fusión Estoico-Bíblica
+      { cat: "fusion", text: "«Haz con excelencia lo que está bajo tu control (estoicismo) y entrega en paz el resultado a la providencia de Dios (fe).»", author: "Síntesis · Dicotomía y Confianza" },
+      { cat: "fusion", text: "«La templanza estoica y el dominio propio del Espíritu son dos caras de la misma fortaleza interior ante la adversidad.»", author: "Síntesis · Gobierno Interior" },
+      { cat: "fusion", text: "«El memento mori recuerda la brevedad del tiempo; el Salmo 90 lo transforma en propósito eterno y servicio fiel hoy.»", author: "Síntesis · Tiempo y Vocación" },
+      { cat: "fusion", text: "«Acepta con serenidad cada prueba del día: para el estoico es gimnasio del carácter; para el creyente, crisol que produce paciencia.»", author: "Síntesis · Marco Aurelio & Santiago 1" }
+    ];
+
+    const SUBJECT_KNOWLEDGE = {
+      "Circuitos Eléctricos": {
+        facts: [
+          "Los electrones individuales avanzan a apenas ~0.1 mm/s (velocidad de deriva), pero la onda electromagnética viaja cerca de la velocidad de la luz.",
+          "En alta frecuencia (efecto piel), la corriente abandona el centro del conductor; por eso las líneas de transmisión usan conductores huecos o trenzados (Litz).",
+          "Un capacitor ideal no consume potencia real: almacena energía en campo eléctrico y la devuelve cada semiciclo, base de la corrección del factor de potencia."
+        ]
+      },
+      "Energía Solar": {
+        facts: [
+          "En 1 hora llega a la Tierra más energía solar (~430 quintillones de Joules) de la que toda la humanidad consume en un año completo.",
+          "El récord de celdas multiunión bajo concentración supera el 47% de eficiencia, rompiendo el límite clásico de Shockley-Queisser de unión simple (~33%).",
+          "Un módulo fotovoltaico pierde ~0.35% a 0.45% de potencia por cada °C sobre 25 °C: un día frío y despejado produce mayor voltaje en circuito abierto (Voc)."
+        ]
+      },
+      "Intro. a las Redes Eléctricas Inteligentes": {
+        facts: [
+          "Los sincrofasores (PMU) miden voltaje y ángulo de fase 30 a 60 veces por segundo con sincronización GPS, permitiendo ver oscilaciones de red en tiempo real.",
+          "La 'Curva del Pato' en redes con alta penetración solar exige rampas de generación ultra-rápidas al atardecer cuando cae la irradiancia.",
+          "Una microrred moderna puede operar conectada y pasar a 'modo isla' en milisegundos usando inversores formadores de red (Grid-Forming)."
+        ]
+      },
+      "Almacenamiento de Energía": {
+        facts: [
+          "El bombeo hidroeléctrico sigue representando más del 90% de la capacidad mundial de almacenamiento estacionario a gran escala.",
+          "Las baterías LFP (Litio-Ferrofosfato) superan los 4,000–6,000 ciclos sin cobalto ni riesgo térmico severo frente a las NMC.",
+          "Los volantes de inercia (flywheels) y supercapacitores responden en milisegundos para regular frecuencia, mientras las baterías de flujo escalan horas sin degradar potencia."
+        ]
+      },
+      "Tutorías": {
+        facts: [
+          "La técnica de 'recuperación activa' (explicar un concepto sin ver apuntes) duplica la retención frente a releer notas pasivamente.",
+          "Dividir el estudio en bloques de 45 min con 10 min de descanso mejora la consolidación sináptica y reduce la fatiga cognitiva en ingeniería."
+        ]
+      }
+    };
+
+    // Mapeo JS getDay(): 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
+    const SCHEDULE_DATA = {
+      1: {
+        short: "Lun",
+        name: "Lunes",
+        entry: "14:00",
+        exit: "22:00",
+        lateExit: true,
+        freeSummary: "Ventana profunda 08:00–13:00 (5h)",
+        slots: [
+          { start: "08:00", end: "13:00", title: "Ventana Libre Profunda", meta: "PRODEP / Posgrado / Prototipos IoT", type: "free", tag: "Libre 5h" },
+          { start: "14:00", end: "16:00", title: "Bloque Gestión UTSJR", meta: "Estadías (6h/sem) / Planeación didáctica", type: "mgmt", tag: "Gestión" },
+          { start: "16:00", end: "17:00", title: "Almacenamiento de Energía", meta: "Grupo IES1SV-26EDS 8 · Edif. I PA / Salón 8", type: "class", tag: "Clase 1h" },
+          { start: "17:00", end: "20:00", title: "Bloque Gestión y Asesorías", meta: "Estadías / Asesorías alumnos / Lab. Energía", type: "mgmt", tag: "Gestión" },
+          { start: "20:00", end: "22:00", title: "Intro. a las Redes Eléctricas Inteligentes", meta: "Grupo IES1SV-26EDS 8 · Edif. I PA / Salón 8", type: "class", tag: "Clase 2h" }
+        ]
+      },
+      2: {
+        short: "Mar",
+        name: "Martes",
+        entry: "11:00",
+        exit: "19:00",
+        lateExit: false,
+        freeSummary: "Ventana matutina 08:00–10:15 (2.2h)",
+        slots: [
+          { start: "08:00", end: "10:15", title: "Ventana Matutina Corta", meta: "Guiones Canal Estoico-Bíblico / Finanzas RESICO", type: "free", tag: "Libre 2h" },
+          { start: "11:00", end: "13:00", title: "Circuitos Eléctricos", meta: "Grupo ETS1SM-26ERS 2 · Edif. I PB / Salón 7", type: "class", tag: "Clase 2h" },
+          { start: "13:00", end: "15:00", title: "Energía Solar", meta: "Grupo ETS1SM-25ERS 5 · Edif. I PA / Salón 8", type: "class", tag: "Clase 2h" },
+          { start: "15:00", end: "16:00", title: "Espacio Intermedio / Comida", meta: "Recarga y atención breve a asesorías", type: "mgmt", tag: "Pausa" },
+          { start: "16:00", end: "17:00", title: "Tutorías", meta: "Grupo IES1SV-26EDS 8 · Edif. I PA / Salón 8", type: "class", tag: "Tutoría 1h" },
+          { start: "17:00", end: "19:00", title: "Bloque Gestión UTSJR", meta: "Coord. Academia / Apoyo D. División / Manual", type: "mgmt", tag: "Gestión" }
+        ]
+      },
+      3: {
+        short: "Mié",
+        name: "Miércoles",
+        entry: "14:00",
+        exit: "22:00",
+        lateExit: true,
+        freeSummary: "Ventana profunda 08:00–13:00 (5h)",
+        slots: [
+          { start: "08:00", end: "13:00", title: "Ventana Libre Profunda", meta: "Prototipos Hardware / Portal vigilalo.com / YouTube", type: "free", tag: "Libre 5h" },
+          { start: "14:00", end: "15:00", title: "Circuitos Eléctricos", meta: "Grupo ETS1SM-26ERS 2 · Edif. I PB / Salón 7", type: "class", tag: "Clase 1h" },
+          { start: "15:00", end: "16:00", title: "Bloque Gestión UTSJR", meta: "Asesorías / Mantenimiento Lab. Energía", type: "mgmt", tag: "Gestión" },
+          { start: "16:00", end: "17:00", title: "Intro. a las Redes Eléctricas Inteligentes", meta: "Grupo IES1SV-26EDS 8 · Edif. I PA / Salón 8", type: "class", tag: "Clase 1h" },
+          { start: "17:00", end: "18:00", title: "Bloque Gestión UTSJR", meta: "Seguimiento Estadías", type: "mgmt", tag: "Gestión" },
+          { start: "18:00", end: "20:00", title: "Almacenamiento de Energía", meta: "Grupo IES1SV-26EDS 8 · Edif. I PA / Salón 8", type: "class", tag: "Clase 2h" },
+          { start: "20:00", end: "22:00", title: "Cuerpo Académico / PRODEP", meta: "Investigación y cierre de jornada", type: "mgmt", tag: "PRODEP" }
+        ]
+      },
+      4: {
+        short: "Jue",
+        name: "Jueves",
+        entry: "11:00",
+        exit: "19:00",
+        lateExit: false,
+        freeSummary: "Ventana matutina 08:00–10:15 (2.2h)",
+        slots: [
+          { start: "08:00", end: "10:15", title: "Ventana Matutina Corta", meta: "Reflexión Estoico-Bíblica / Cabaña El Suspiro", type: "free", tag: "Libre 2h" },
+          { start: "11:00", end: "13:00", title: "Circuitos Eléctricos", meta: "Grupo ETS1SM-26ERS 2 · Edif. I PB / Salón 7", type: "class", tag: "Clase 2h" },
+          { start: "13:00", end: "15:00", title: "Energía Solar", meta: "Grupo ETS1SM-25ERS 5 · Edif. I PA / Salón 8", type: "class", tag: "Clase 2h" },
+          { start: "15:00", end: "16:00", title: "Espacio Intermedio / Comida", meta: "Recarga y revisión rápida de pendientes", type: "mgmt", tag: "Pausa" },
+          { start: "16:00", end: "17:00", title: "Tutorías", meta: "Grupo IES1SV-26EDS 8 · Edif. I PA / Salón 8", type: "class", tag: "Tutoría 1h" },
+          { start: "17:00", end: "18:00", title: "Bloque Gestión UTSJR", meta: "Planeación / Apoyo D. División", type: "mgmt", tag: "Gestión" },
+          { start: "18:00", end: "19:00", title: "Intro. a las Redes Eléctricas Inteligentes", meta: "Grupo IES1SV-26EDS 8 · Edif. I PA / Salón 8", type: "class", tag: "Clase 1h" }
+        ]
+      },
+      5: {
+        short: "Vie",
+        name: "Viernes",
+        entry: "09:00",
+        exit: "17:00",
+        lateExit: false,
+        freeSummary: "Tarde libre desde 17:30",
+        slots: [
+          { start: "09:00", end: "10:00", title: "Circuitos Eléctricos", meta: "Grupo ETS1SM-26ERS 2 · Edif. I PB / Salón 7", type: "class", tag: "Clase 1h" },
+          { start: "10:00", end: "13:00", title: "Energía Solar", meta: "Grupo ETS1SM-25ERS 5 · Edif. I PA / Salón 8", type: "class", tag: "Clase 3h" },
+          { start: "13:00", end: "16:00", title: "Bloque Gestión UTSJR", meta: "Estadías / Lab. Energía / Cuerpo Académico", type: "mgmt", tag: "Gestión" },
+          { start: "16:00", end: "17:00", title: "Almacenamiento de Energía", meta: "Grupo IES1SV-26EDS 8 · Edif. I PA / Salón 8", type: "class", tag: "Clase 1h" },
+          { start: "17:30", end: "21:00", title: "Ventana Tarde Libre", meta: "Descompresión / Grabación Canal / Proyectos", type: "free", tag: "Libre 3.5h" }
+        ]
+      },
+      6: {
+        short: "Sáb",
+        name: "Sábado",
+        entry: "Libre",
+        exit: "Libre",
+        lateExit: false,
+        freeSummary: "Día estratégico flexible",
+        slots: [
+          { start: "09:00", end: "13:00", title: "Bloque Creativo / Prototipos", meta: "Grabación YouTube (Técnico / Estoico-Bíblico)", type: "free", tag: "Bloque AM" },
+          { start: "14:00", end: "19:00", title: "Negocios y Patrimonio", meta: "Operación Cabaña El Suspiro (Amealco) / CONOCER", type: "personal", tag: "Patrimonio" }
+        ]
+      },
+      0: {
+        short: "Dom",
+        name: "Domingo",
+        entry: "Libre",
+        exit: "Libre",
+        lateExit: false,
+        freeSummary: "Descanso y planeación semanal",
+        slots: [
+          { start: "09:30", end: "12:30", title: "Lectura Estoico-Bíblica y Silencio", meta: "Reflexión espiritual, descanso físico y recarga", type: "personal", tag: "Espiritual" },
+          { start: "17:00", end: "19:00", title: "Preparación Semanal", meta: "Definir 1+1 de la semana y clases de lunes/martes", type: "free", tag: "Enfoque" }
+        ]
+      }
+    };
+
+    const DEFAULT_PROJECTS = [
+      { id: "u1", axis: "utsjr", title: "Perfil PRODEP & Cuerpo Académico (3h/sem)", status: "Hito cercano", progress: 45, nextStep: "Ordenar evidencias de docencia y tutoría para expediente." },
+      { id: "u2", axis: "utsjr", title: "Docencia, Estadías (6h) y Lab. Energía", status: "Activo", progress: 30, nextStep: "Preparar guía práctica de Almacenamiento de Energía." },
+      { id: "u3", axis: "utsjr", title: "Posgrado / Investigación (IA, Biomedicina, Neuro)", status: "Activo", progress: 25, nextStep: "Comparar programas y líneas de instrumentación aplicada." },
+      { id: "e1", axis: "eng", title: "Prototipos Hardware & IoT (ESP32 / Bici 200W)", status: "Activo", progress: 60, nextStep: "Calibrar lectura de potencia y torre indicadora." },
+      { id: "e2", axis: "eng", title: "Portal Educativo vigilalo.com & Simulaciones", status: "Activo", progress: 50, nextStep: "Publicar simulador interactivo de apoyo a Circuitos." },
+      { id: "e3", axis: "eng", title: "Canal YouTube Técnico (Electrónica & LabVIEW)", status: "En pausa", progress: 35, nextStep: "Definir guion corto de instrumentación con ESP32." },
+      { id: "s1", axis: "stoic", title: "Banco de Ideas & Guiones (Estoico + Bíblico)", status: "Activo", progress: 25, nextStep: "Redactar guion 4 min: Dominio propio y dicotomía del control." },
+      { id: "s2", axis: "stoic", title: "Producción, Voz & Edición Minimalista", status: "Hito cercano", progress: 15, nextStep: "Probar plantilla visual sobria y nivel de audio." },
+      { id: "s3", axis: "stoic", title: "Publicación & Constancia Semanal", status: "En pausa", progress: 10, nextStep: "Subir episodio piloto #1 en ventana de viernes/sábado." },
+      { id: "b1", axis: "biz", title: "Evaluación CONOCER EC0586.01 & RESICO", status: "Activo", progress: 65, nextStep: "Revisar calendario de evaluaciones y declaraciones mes." },
+      { id: "b2", axis: "biz", title: "Cabaña El Suspiro (Amealco) & Hospedaje", status: "Activo", progress: 70, nextStep: "Actualizar disponibilidad y mantenimiento preventivo." },
+      { id: "b3", axis: "biz", title: "Inversiones Renta Fija & Trámites Legales", status: "Hito cercano", progress: 55, nextStep: "Verificar vencimientos CETES y seguimiento sucesorio." }
+    ];
+
+    const DEFAULT_STATE = {
+      theme: "dark",
+      quoteCategory: "all",
+      quoteIndex: 0,
+      focusAcademic: "",
+      focusExternal: "",
+      habits: [
+        { id: "h1", name: "PRODEP / Inv.", count: 0, color: "var(--c-utsjr)" },
+        { id: "h2", name: "Prototipo / Web", count: 0, color: "var(--c-eng)" },
+        { id: "h3", name: "Canal Espiritual", count: 0, color: "var(--c-stoic)" }
+      ],
+      energyLevel: 4,
+      projects: DEFAULT_PROJECTS,
+      journals: {},
+      alarms: {
+        soundEnabled: true,
+        leadMinutes: 10,
+        manual: [
+          { id: "m1", time: "07:15", label: "Inicio Rutina Matutina & Salud", active: true }
+        ],
+        disabledSyncKeys: []
+      },
+      routine: {
+        lastResetDate: "",
+        items: [
+          { id: "r1", text: "Hidratación (500 ml agua) al despertar", done: false },
+          { id: "r2", text: "Movilidad articular y estiramiento (5 min)", done: false },
+          { id: "r3", text: "Activación física / fuerza o cardio (15–20 min)", done: false },
+          { id: "r4", text: "Quietud, oración y lectura estoico-bíblica (5 min)", done: false }
+        ]
+      },
+      subjectIdeas: {
+        "Circuitos Eléctricos": ["Demostrar desfase V-I con osciloscopio y carga RL real"],
+        "Energía Solar": ["Comparar Voc en frío vs temperatura real en azotea"],
+        "Intro. a las Redes Eléctricas Inteligentes": ["Simular perfil de curva del pato con datos horarios"],
+        "Almacenamiento de Energía": ["Calcular dimensionamiento de banco LFP para respaldo"]
+      },
+      notes: {
+        general: "",
+        clase: "",
+        proyectos: ""
+      }
+    };
+
+    /* ==========================================================================
+       ESTADO Y PERSISTENCIA EN LOCALSTORAGE
+       ========================================================================== */
+    let state = loadState();
+    let selectedDay = new Date().getDay();
+    let selectedAxis = "all";
+    let selectedNoteCat = "general";
+    let selectedSubject = "";
+    let factIndex = 0;
+    let triggeredAlarmsToday = new Set();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          habits: parsed.habits || JSON.parse(JSON.stringify(DEFAULT_STATE.habits)),
+          projects: parsed.projects || JSON.parse(JSON.stringify(DEFAULT_PROJECTS)),
+          journals: parsed.journals || {},
+          alarms: { ...JSON.parse(JSON.stringify(DEFAULT_STATE.alarms)), ...(parsed.alarms || {}) },
+          routine: { ...JSON.parse(JSON.stringify(DEFAULT_STATE.routine)), ...(parsed.routine || {}) },
+          subjectIdeas: { ...JSON.parse(JSON.stringify(DEFAULT_STATE.subjectIdeas)), ...(parsed.subjectIdeas || {}) },
+          notes: { ...JSON.parse(JSON.stringify(DEFAULT_STATE.notes)), ...(parsed.notes || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState(msg = "Guardado") {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (msg) showToast(msg);
+      } catch (e) {
+        showToast("Error al guardar localmente");
+      }
+    }
+
+    let toastTimer;
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function timeToMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function minutesToHHMM(totalMins) {
+      const wrapped = ((totalMins % 1440) + 1440) % 1440;
+      const h = Math.floor(wrapped / 60);
+      const m = wrapped % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    }
+
+    /* ==========================================================================
+       WEB AUDIO API: TONO SUAVE DE ALARMA SIN ARCHIVOS EXTERNOS
+       ========================================================================== */
+    function playChime() {
+      if (!state.alarms.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const freqs = [523.25, 659.25, 783.99]; // Do5 - Mi5 - Sol5
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = f;
+          const start = ctx.currentTime + i * 0.16;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.12, start + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.58);
+        });
+      } catch (e) {
+        // Silencio si el navegador bloquea audio sin interacción previa
+      }
+    }
+
+    /* ==========================================================================
+       ACTUALIZACIÓN EN VIVO DE RELOJ, KPIS Y VERIFICACIÓN DE ALARMAS
+       ========================================================================== */
+    function updateClockAndKPIs() {
+      const now = new Date();
+      const dayIdx = now.getDay();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const nowHHMM = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString("es-MX", { hour12: false });
+      document.getElementById("liveDate").textContent = now.toLocaleDateString("es-MX", {
+        weekday: "long",
+        day: "numeric",
+        month: "short"
+      });
+
+      const todaySched = SCHEDULE_DATA[dayIdx];
+      let remainingClassMins = 0;
+      let totalClassMinsToday = 0;
+
+      todaySched.slots.forEach(s => {
+        if (s.type === "class") {
+          const sStart = timeToMinutes(s.start);
+          const sEnd = timeToMinutes(s.end);
+          totalClassMinsToday += (sEnd - sStart);
+          if (nowMins < sEnd) {
+            remainingClassMins += Math.max(0, sEnd - Math.max(nowMins, sStart));
+          }
+        }
+      });
+
+      const pill = document.getElementById("todayClassPill");
+      if (totalClassMinsToday === 0) {
+        pill.textContent = "Sin clase hoy";
+      } else if (remainingClassMins === 0) {
+        pill.textContent = "Clases hoy completadas";
+      } else {
+        const hrs = (remainingClassMins / 60).toFixed(1).replace(".0", "");
+        pill.textContent = `Quedan ${hrs}h de clase hoy`;
+      }
+
+      document.getElementById("todayShiftInfo").textContent =
+        todaySched.entry === "Libre" ? "Jornada: Fin de semana libre" : `Entrada hoy: ${todaySched.entry}`;
+      document.getElementById("todayExitInfo").textContent =
+        todaySched.exit === "Libre" ? "Sin turno fijo" : `Salida: ${todaySched.exit}`;
+
+      // Verificar disparo de alarmas sincronizadas y manuales en el segundo 00-02
+      if (now.getSeconds() <= 2) {
+        const allAlarms = buildTodayAlarms();
+        allAlarms.forEach(al => {
+          const uniqueRunKey = `${getTodayKey()}_${al.id}_${al.time}`;
+          if (al.active && al.time === nowHHMM && !triggeredAlarmsToday.has(uniqueRunKey)) {
+            triggeredAlarmsToday.add(uniqueRunKey);
+            playChime();
+            showToast(`⏰ Alarma (${al.time}): ${al.label}`);
+          }
+        });
+      }
+    }
+
+    /* ==========================================================================
+       SABIDURÍA ESTOICO-BÍBLICA-FUSIÓN
+       ========================================================================== */
+    function renderQuote() {
+      const pool = state.quoteCategory === "all"
+        ? WISDOM_QUOTES
+        : WISDOM_QUOTES.filter(q => q.cat === state.quoteCategory);
+      const list = pool.length ? pool : WISDOM_QUOTES;
+      const q = list[state.quoteIndex % list.length];
+      document.getElementById("stoicQuote").textContent = q.text;
+      document.getElementById("stoicAuthor").textContent = q.author;
+
+      document.querySelectorAll(".quote-cat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.qcat === state.quoteCategory);
+      });
+    }
+
+    /* ==========================================================================
+       ALARMAS SINCRONIZADAS CON HORARIO + MANUALES
+       ========================================================================== */
+    function buildTodayAlarms() {
+      const todayIdx = new Date().getDay();
+      const sched = SCHEDULE_DATA[todayIdx];
+      const lead = Number(state.alarms.leadMinutes || 0);
+      const syncAlarms = [];
+
+      if (sched.entry !== "Libre") {
+        const entryMins = timeToMinutes(sched.entry) - Math.max(lead, 15);
+        const key = `sync_${todayIdx}_entry`;
+        syncAlarms.push({
+          id: key,
+          time: minutesToHHMM(entryMins),
+          label: `Entrada UTSJR (${sched.entry})`,
+          source: "sync",
+          active: !state.alarms.disabledSyncKeys.includes(key)
+        });
+      }
+
+      sched.slots.forEach((s, idx) => {
+        if (s.type === "class") {
+          const alarmMins = timeToMinutes(s.start) - lead;
+          const key = `sync_${todayIdx}_${idx}`;
+          syncAlarms.push({
+            id: key,
+            time: minutesToHHMM(alarmMins),
+            label: `${s.title} (${s.start})`,
+            source: "sync",
+            active: !state.alarms.disabledSyncKeys.includes(key)
+          });
+        }
+      });
+
+      const manualAlarms = (state.alarms.manual || []).map(m => ({
+        ...m,
+        source: "manual"
+      }));
+
+      return [...syncAlarms, ...manualAlarms].sort((a, b) => a.time.localeCompare(b.time));
+    }
+
+    function renderAlarms() {
+      const listEl = document.getElementById("alarmList");
+      listEl.innerHTML = "";
+      document.getElementById("alarmLeadSelect").value = String(state.alarms.leadMinutes);
+      document.getElementById("btnToggleSound").textContent = state.alarms.soundEnabled ? "🔔 Activo" : "🔕 Silencio";
+
+      const alarms = buildTodayAlarms();
+      if (!alarms.length) {
+        listEl.innerHTML = `<div style="font-size:0.73rem; color:var(--text-dim); padding:4px;">Sin alarmas programadas hoy.</div>`;
+        return;
+      }
+
+      alarms.forEach(al => {
+        const row = document.createElement("div");
+        row.className = `alarm-row is-${al.source} ${al.active ? "" : "disabled"}`;
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+            <span class="mono" style="font-weight:800;">${al.time}</span>
+            <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${al.label}">${al.label}</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+            <span style="font-size:0.62rem; color:var(--text-dim);">${al.source === "sync" ? "UTSJR" : "Manual"}</span>
+            <button class="btn-icon" data-action="toggle" style="padding:1px 6px; font-size:0.66rem;">${al.active ? "ON" : "OFF"}</button>
+            ${al.source === "manual" ? `<button class="btn-icon" data-action="del" style="padding:1px 6px; font-size:0.66rem; color:var(--c-stoic);">✕</button>` : ""}
+          </div>
+        `;
+
+        row.querySelector('[data-action="toggle"]').addEventListener("click", () => {
+          if (al.source === "sync") {
+            const idx = state.alarms.disabledSyncKeys.indexOf(al.id);
+            if (idx >= 0) state.alarms.disabledSyncKeys.splice(idx, 1);
+            else state.alarms.disabledSyncKeys.push(al.id);
+          } else {
+            const item = state.alarms.manual.find(x => x.id === al.id);
+            if (item) item.active = !item.active;
+          }
+          renderAlarms();
+          saveState("Alarma actualizada");
+        });
+
+        const delBtn = row.querySelector('[data-action="del"]');
+        if (delBtn) {
+          delBtn.addEventListener("click", () => {
+            state.alarms.manual = state.alarms.manual.filter(x => x.id !== al.id);
+            renderAlarms();
+            saveState("Alarma eliminada");
+          });
+        }
+
+        listEl.appendChild(row);
+      });
+    }
+
+    /* ==========================================================================
+       SALUD & RUTINA MATUTINA (CHECKLIST EDITABLE CON RESET DIARIO)
+       ========================================================================== */
+    function checkRoutineDailyReset() {
+      const today = getTodayKey();
+      if (state.routine.lastResetDate !== today) {
+        state.routine.items.forEach(item => { item.done = false; });
+        state.routine.lastResetDate = today;
+        saveState("");
+      }
+    }
+
+    function renderRoutine() {
+      const listEl = document.getElementById("routineList");
+      listEl.innerHTML = "";
+      const items = state.routine.items || [];
+      const doneCount = items.filter(i => i.done).length;
+      document.getElementById("morningBadge").textContent = `Rutina ${doneCount}/${items.length}`;
+
+      items.forEach(item => {
+        const row = document.createElement("div");
+        row.className = `routine-item ${item.done ? "done" : ""}`;
+        row.innerHTML = `
+          <label>
+            <input type="checkbox" ${item.done ? "checked" : ""} />
+            <span>${item.text}</span>
+          </label>
+          <button class="btn-icon" style="padding:0px 5px; font-size:0.65rem;" title="Quitar">✕</button>
+        `;
+
+        row.querySelector("input").addEventListener("change", e => {
+          item.done = e.target.checked;
+          renderRoutine();
+          saveState(item.done ? "Hábito matutino completado" : "Hábito desmarcado");
+        });
+
+        row.querySelector("button").addEventListener("click", () => {
+          state.routine.items = state.routine.items.filter(x => x.id !== item.id);
+          renderRoutine();
+          saveState("Hábito eliminado");
+        });
+
+        listEl.appendChild(row);
+      });
+    }
+
+    /* ==========================================================================
+       IDEAS Y DATOS DISRUPTIVOS PARA LA ASIGNATURA EN TURNO
+       ========================================================================== */
+    function detectCurrentOrNextSubject() {
+      const now = new Date();
+      const todaySched = SCHEDULE_DATA[now.getDay()];
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const subjects = Object.keys(SUBJECT_KNOWLEDGE);
+
+      if (todaySched && todaySched.slots) {
+        const classSlots = todaySched.slots.filter(s => s.type === "class" && subjects.includes(s.title));
+        const activeOrNext = classSlots.find(s => timeToMinutes(s.end) > nowMins) || classSlots[0];
+        if (activeOrNext) return { subject: activeOrNext.title, auto: true };
+      }
+      return { subject: subjects[0], auto: false };
+    }
+
+    function renderSubjectDisruptive() {
+      const selectEl = document.getElementById("subjectSelect");
+      const subjects = Object.keys(SUBJECT_KNOWLEDGE);
+      if (!selectedSubject || !SUBJECT_KNOWLEDGE[selectedSubject]) {
+        const detected = detectCurrentOrNextSubject();
+        selectedSubject = detected.subject;
+        document.getElementById("subjectAutoTag").textContent = detected.auto ? "En turno" : "Base";
+      }
+
+      selectEl.innerHTML = subjects
+        .map(sub => `<option value="${sub}" ${sub === selectedSubject ? "selected" : ""}>${sub}</option>`)
+        .join("");
+
+      const facts = SUBJECT_KNOWLEDGE[selectedSubject].facts;
+      const fact = facts[factIndex % facts.length];
+      document.getElementById("disruptiveFactBox").textContent = `💡 ${fact}`;
+
+      const ideasList = document.getElementById("subjectIdeasList");
+      ideasList.innerHTML = "";
+      const ideas = state.subjectIdeas[selectedSubject] || [];
+      ideas.forEach((ideaText, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "idea-chip";
+        chip.innerHTML = `
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${ideaText}">• ${ideaText}</span>
+          <button class="btn-icon" style="padding:0px 5px; font-size:0.62rem;">✕</button>
+        `;
+        chip.querySelector("button").addEventListener("click", () => {
+          state.subjectIdeas[selectedSubject].splice(idx, 1);
+          renderSubjectDisruptive();
+          saveState("Idea eliminada");
+        });
+        ideasList.appendChild(chip);
+      });
+    }
+
+    /* ==========================================================================
+       NOTAS RÁPIDAS POR CATEGORÍA
+       ========================================================================== */
+    function renderQuickNotes() {
+      const area = document.getElementById("quickNotesArea");
+      area.value = state.notes[selectedNoteCat] || "";
+      document.querySelectorAll(".note-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ncat === selectedNoteCat);
+      });
+    }
+
+    /* ==========================================================================
+       RENDERIZADO DE HÁBITOS, HORARIO, PROYECTOS Y BITÁCORA
+       ========================================================================== */
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+    }
+
+    function renderHabits() {
+      const container = document.getElementById("habitsContainer");
+      container.innerHTML = "";
+      state.habits.forEach((h, idx) => {
+        const div = document.createElement("div");
+        div.className = "habit-chip";
+        div.innerHTML = `
+          <div class="habit-name" title="${h.name}">${h.name}</div>
+          <div class="habit-ctrl">
+            <span class="habit-count mono" style="color:${h.color}">${h.count}</span>
+            <div class="habit-btns">
+              <button data-idx="${idx}" data-delta="-1" aria-label="Restar">−</button>
+              <button data-idx="${idx}" data-delta="1" aria-label="Sumar">+</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.idx);
+          const d = Number(btn.dataset.delta);
+          state.habits[i].count = Math.max(0, state.habits[i].count + d);
+          renderHabits();
+          saveState("Constancia actualizada");
+        });
+      });
+    }
+
+    function renderDayTabs() {
+      const order = [1, 2, 3, 4, 5, 6, 0];
+      const todayIdx = new Date().getDay();
+      const tabsEl = document.getElementById("dayTabs");
+      tabsEl.innerHTML = "";
+
+      order.forEach(d => {
+        const info = SCHEDULE_DATA[d];
+        const btn = document.createElement("button");
+        btn.className = `day-tab ${d === selectedDay ? "active" : ""} ${d === todayIdx ? "is-today" : ""}`;
+        btn.textContent = info.short;
+        btn.addEventListener("click", () => {
+          selectedDay = d;
+          renderDayTabs();
+          renderTimeline();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderTimeline() {
+      const info = SCHEDULE_DATA[selectedDay];
+      const todayIdx = new Date().getDay();
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      document.getElementById("selectedDaySummary").textContent = info.freeSummary;
+      document.getElementById("shiftBadge").textContent =
+        info.entry === "Libre" ? `${info.name} · Flexible` : `${info.name} · ${info.entry}–${info.exit}`;
+
+      const strip = document.getElementById("dayStrip");
+      strip.innerHTML = "";
+      const totalSpan = 14 * 60;
+      info.slots.forEach(s => {
+        const dur = Math.max(30, timeToMinutes(s.end) - timeToMinutes(s.start));
+        const pct = (dur / totalSpan) * 100;
+        const seg = document.createElement("div");
+        seg.className = "strip-seg";
+        seg.style.width = `${pct}%`;
+        seg.title = `${s.start}–${s.end}: ${s.title}`;
+        if (s.type === "class") seg.style.background = "var(--c-utsjr)";
+        else if (s.type === "mgmt") seg.style.background = "#60a5fa";
+        else if (s.type === "free") seg.style.background = "var(--c-free)";
+        else seg.style.background = "var(--c-stoic)";
+        strip.appendChild(seg);
+      });
+
+      const list = document.getElementById("timelineList");
+      list.innerHTML = "";
+      info.slots.forEach(s => {
+        const sStart = timeToMinutes(s.start);
+        const sEnd = timeToMinutes(s.end);
+        const isNow = selectedDay === todayIdx && nowMins >= sStart && nowMins < sEnd;
+
+        const row = document.createElement("div");
+        row.className = `slot-item type-${s.type} ${isNow ? "now-active" : ""}`;
+        row.innerHTML = `
+          <div class="slot-time mono">${s.start}–${s.end}</div>
+          <div>
+            <div class="slot-title">${s.title}</div>
+            <div class="slot-meta">${s.meta}</div>
+          </div>
+          <span class="slot-tag tag-${s.type}">${isNow ? "● EN CURSO" : s.tag}</span>
+        `;
+        list.appendChild(row);
+      });
+
+      renderEnergyBar();
+    }
+
+    function renderEnergyBar() {
+      const info = SCHEDULE_DATA[selectedDay];
+      const btns = document.getElementById("energyButtons");
+      btns.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const b = document.createElement("button");
+        b.className = `energy-btn mono ${state.energyLevel === i ? "selected" : ""}`;
+        b.textContent = i;
+        b.addEventListener("click", () => {
+          state.energyLevel = i;
+          renderEnergyBar();
+          saveState("Nivel de energía registrado");
+        });
+        btns.appendChild(b);
+      }
+
+      const tip = document.getElementById("energyTip");
+      if (info.lateExit) {
+        tip.textContent = state.energyLevel <= 3
+          ? "Salida 22:00: prioriza sueño y evita pantallas tras clase."
+          : "Salida 22:00: reserva mañana siguiente para recuperación.";
+      } else if (state.energyLevel <= 2) {
+        tip.textContent = "Energía baja: ejecuta solo el 1+1 esencial hoy.";
+      } else {
+        tip.textContent = "Buen margen: aprovecha tu ventana libre para avance profundo.";
+      }
+    }
+
+    function renderProjects() {
+      const list = document.getElementById("projectsList");
+      list.innerHTML = "";
+      const statuses = ["Activo", "Hito cercano", "En pausa"];
+
+      const filtered = selectedAxis === "all"
+        ? state.projects
+        : state.projects.filter(p => p.axis === selectedAxis);
+
+      filtered.forEach(proj => {
+        const card = document.createElement("div");
+        card.className = "proj-card";
+        card.dataset.axis = proj.axis;
+
+        card.innerHTML = `
+          <div class="proj-top">
+            <div class="proj-title">${proj.title}</div>
+            <div class="proj-controls">
+              <button class="status-badge" data-status="${proj.status}" title="Clic para cambiar estado">${proj.status}</button>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <input class="progress-slider" type="range" min="0" max="100" step="5" value="${proj.progress}" />
+            <span class="progress-val mono">${proj.progress}%</span>
+          </div>
+          <div class="next-step-row">
+            <span class="next-step-prefix">Paso:</span>
+            <input class="next-step-input" type="text" value="${proj.nextStep.replace(/"/g, "&quot;")}" />
+          </div>
+        `;
+
+        const statusBtn = card.querySelector(".status-badge");
+        statusBtn.addEventListener("click", () => {
+          const nextIdx = (statuses.indexOf(proj.status) + 1) % statuses.length;
+          proj.status = statuses[nextIdx];
+          renderProjects();
+          saveState("Estado actualizado");
+        });
+
+        const slider = card.querySelector(".progress-slider");
+        const valSpan = card.querySelector(".progress-val");
+        slider.addEventListener("input", () => {
+          proj.progress = Number(slider.value);
+          valSpan.textContent = `${proj.progress}%`;
+        });
+        slider.addEventListener("change", () => saveState("Avance guardado"));
+
+        const stepInput = card.querySelector(".next-step-input");
+        stepInput.addEventListener("change", () => {
+          proj.nextStep = stepInput.value.trim() || "Definir siguiente acción concreta";
+          saveState("Siguiente paso guardado");
+        });
+
+        list.appendChild(card);
+      });
+    }
+
+    function initInputsAndJournal() {
+      const fAcad = document.getElementById("focusAcademic");
+      const fExt = document.getElementById("focusExternal");
+      fAcad.value = state.focusAcademic || "";
+      fExt.value = state.focusExternal || "";
+
+      fAcad.addEventListener("change", () => {
+        state.focusAcademic = fAcad.value;
+        saveState("Foco académico guardado");
+      });
+      fExt.addEventListener("change", () => {
+        state.focusExternal = fExt.value;
+        saveState("Foco externo guardado");
+      });
+
+      const todayKey = getTodayKey();
+      document.getElementById("journalDateLabel").textContent = todayKey;
+      const entry = state.journals[todayKey] || { win: "", stoic: "", tomorrow: "" };
+
+      const jWin = document.getElementById("jWin");
+      const jStoic = document.getElementById("jStoic");
+      const jTomorrow = document.getElementById("jTomorrow");
+
+      jWin.value = entry.win;
+      jStoic.value = entry.stoic;
+      jTomorrow.value = entry.tomorrow;
+
+      const saveJournal = () => {
+        state.journals[todayKey] = {
+          win: jWin.value,
+          stoic: jStoic.value,
+          tomorrow: jTomorrow.value
+        };
+        saveState("Bitácora guardada");
+      };
+
+      jWin.addEventListener("change", saveJournal);
+      jStoic.addEventListener("change", saveJournal);
+      jTomorrow.addEventListener("change", saveJournal);
+    }
+
+    /* ==========================================================================
+       EVENTOS GLOBALES
+       ========================================================================== */
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState(`Modo ${state.theme === "dark" ? "oscuro" : "claro"}`);
+    });
+
+    document.querySelectorAll(".quote-cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.quoteCategory = btn.dataset.qcat;
+        state.quoteIndex = 0;
+        renderQuote();
+        saveState("");
+      });
+    });
+
+    document.getElementById("btnNextQuote").addEventListener("click", () => {
+      state.quoteIndex += 1;
+      renderQuote();
+      saveState("");
+    });
+
+    // Eventos Alarmas
+    document.getElementById("alarmLeadSelect").addEventListener("change", e => {
+      state.alarms.leadMinutes = Number(e.target.value);
+      renderAlarms();
+      saveState("Anticipación actualizada");
+    });
+
+    document.getElementById("btnToggleSound").addEventListener("click", () => {
+      state.alarms.soundEnabled = !state.alarms.soundEnabled;
+      if (state.alarms.soundEnabled) playChime();
+      renderAlarms();
+      saveState(state.alarms.soundEnabled ? "Sonido activado" : "Sonido silenciado");
+    });
+
+    document.getElementById("btnTestAlarm").addEventListener("click", () => {
+      const prev = state.alarms.soundEnabled;
+      state.alarms.soundEnabled = true;
+      playChime();
+      state.alarms.soundEnabled = prev;
+      showToast("♪ Tono de alarma probado");
+    });
+
+    document.getElementById("btnAddAlarm").addEventListener("click", () => {
+      const timeVal = document.getElementById("newAlarmTime").value;
+      const labelInput = document.getElementById("newAlarmLabel");
+      const labelVal = labelInput.value.trim();
+      if (!timeVal || !labelVal) {
+        showToast("Indica hora y etiqueta");
+        return;
+      }
+      state.alarms.manual.push({
+        id: `m_${Date.now()}`,
+        time: timeVal,
+        label: labelVal,
+        active: true
+      });
+      labelInput.value = "";
+      renderAlarms();
+      saveState("Alarma agregada");
+    });
+
+    // Eventos Rutina Salud AM
+    document.getElementById("btnAddRoutine").addEventListener("click", () => {
+      const inp = document.getElementById("newRoutineInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      state.routine.items.push({ id: `r_${Date.now()}`, text: val, done: false });
+      inp.value = "";
+      renderRoutine();
+      saveState("Hábito agregado");
+    });
+
+    document.getElementById("btnResetRoutine").addEventListener("click", () => {
+      state.routine.items.forEach(i => { i.done = false; });
+      renderRoutine();
+      saveState("Rutina reiniciada");
+    });
+
+    // Eventos Asignatura y Datos Disruptivos
+    document.getElementById("subjectSelect").addEventListener("change", e => {
+      selectedSubject = e.target.value;
+      factIndex = 0;
+      document.getElementById("subjectAutoTag").textContent = "Manual";
+      renderSubjectDisruptive();
+    });
+
+    document.getElementById("btnNextFact").addEventListener("click", () => {
+      factIndex += 1;
+      renderSubjectDisruptive();
+    });
+
+    document.getElementById("btnAddIdea").addEventListener("click", () => {
+      const inp = document.getElementById("newIdeaInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!state.subjectIdeas[selectedSubject]) state.subjectIdeas[selectedSubject] = [];
+      state.subjectIdeas[selectedSubject].push(val);
+      inp.value = "";
+      renderSubjectDisruptive();
+      saveState("Idea guardada en asignatura");
+    });
+
+    // Eventos Notas Rápidas
+    document.querySelectorAll(".note-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedNoteCat = btn.dataset.ncat;
+        renderQuickNotes();
+      });
+    });
+
+    document.getElementById("quickNotesArea").addEventListener("change", e => {
+      state.notes[selectedNoteCat] = e.target.value;
+      saveState("Nota guardada");
+    });
+
+    document.getElementById("btnCopyNote").addEventListener("click", () => {
+      const area = document.getElementById("quickNotesArea");
+      area.select();
+      document.execCommand("copy");
+      showToast("Nota copiada al portapapeles");
+    });
+
+    document.querySelectorAll(".axis-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".axis-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        selectedAxis = tab.dataset.axis;
+        renderProjects();
+      });
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `respaldo-dashboard-2027A-${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Respaldo JSON descargado");
+    });
+
+    const fileInput = document.getElementById("fileImport");
+    document.getElementById("btnImport").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...imported };
+          saveState("Respaldo restaurado");
+          boot();
+        } catch (err) {
+          showToast("Archivo JSON inválido");
+        }
+      };
+      reader.readAsText(file);
+      fileInput.value = "";
+    });
+
+    const resetModal = document.getElementById("resetModal");
+    document.getElementById("btnReset").addEventListener("click", () => resetModal.classList.add("open"));
+    document.getElementById("btnCancelReset").addEventListener("click", () => resetModal.classList.remove("open"));
+    document.getElementById("btnConfirmReset").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      resetModal.classList.remove("open");
+      boot();
+      showToast("Valores iniciales restaurados");
+    });
+
+    /* ==========================================================================
+       INICIALIZACIÓN
+       ========================================================================== */
+    function boot() {
+      applyTheme();
+      checkRoutineDailyReset();
+      renderQuote();
+      renderHabits();
+      renderDayTabs();
+      renderTimeline();
+      renderAlarms();
+      renderProjects();
+      renderRoutine();
+      renderSubjectDisruptive();
+      initInputsAndJournal();
+      renderQuickNotes();
+      updateClockAndKPIs();
+    }
+
+    boot();
+    setInterval(updateClockAndKPIs, 1000);
+  </script>
+</body>
+</html>
