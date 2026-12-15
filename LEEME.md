@@ -1,30 +1,24 @@
 # Sitio docente · Aldo Villanueva (GitHub Pages)
 
+Cuatrimestre enero–abril 2027
+
 ## Archivos
 - index.html — página de inicio con las 4 secciones
-- ies1sv.html — sección 1: grupo, horario y accesos
-- profesores.html / alumnos.html / personal.html — páginas protegidas (contenido cifrado)
-- material.html, anexos.html — catálogos públicos de recursos
+- ies1sv.html — sección 1: horario en vivo, asignaturas, calendario del cuatrimestre y accesos
+- profesores.html / alumnos.html — páginas de acceso libre
+- personal.html — página protegida con contraseña (contenido cifrado)
+- material.html, anexos.html — catálogos de recursos
 - bitacora.html — bitácora de seguimiento (versión local, datos en el navegador)
-- generar.html — herramienta para cambiar contraseñas o el contenido de las páginas protegidas
-- estilo.css — estilos compartidos
+- generar.html — herramienta para cambiar la contraseña o el contenido de Uso Personal
+- estilo.css — estilos compartidos (las páginas la cargan como estilo.css?v=7)
 
-## Contraseñas iniciales (cámbialas antes de compartir)
-- Profesores: Academia2026
-- Alumnos: IES1SV2026
-- Uso Personal: Tutoria2026
+## Contraseña
+- Uso Personal: la que hayas definido (inicial: Tutoria2026). Profesores y Alumnos no piden contraseña.
 
-## Cómo cambiar una contraseña o actualizar una página protegida
-1. Abre generar.html en tu navegador (funciona sin internet, todo ocurre en tu equipo).
-2. Elige la página, edita el contenido (HTML) y escribe la contraseña nueva.
-3. Descarga el archivo generado y súbelo al repositorio reemplazando al anterior.
-El contenido se cifra con AES-256-GCM (clave derivada con PBKDF2, 250 000 iteraciones): sin la contraseña no puede leerse ni desde el código fuente.
+## Cambio de cuatrimestre
+Horario, asignaturas, calendario y fechas de parciales están en las páginas ies1sv.html, profesores.html y alumnos.html.
+Al cambiar de periodo se regeneran esas páginas; en la Bitácora usa Configuración → "Iniciar nuevo cuatrimestre".
 
 ## Publicar en GitHub Pages
-1. Sube todos los archivos de esta carpeta a la raíz del repositorio (o a la carpeta que uses).
-2. En Settings → Pages elige la rama y la carpeta. El sitio quedará en https://TU-USUARIO.github.io/TU-REPO/
-3. Comparte la contraseña de alumnos con el grupo y la de profesores con la academia; nunca la de Uso Personal.
-
-## Límites que conviene conocer
-- El login es una contraseña compartida por perfil; no hay cuentas individuales.
-- Quien tenga la contraseña ve todo el contenido de esa página; no publiques datos individuales de alumnos (calificaciones, faltas, seguimiento) en las páginas protegidas. Esos datos viven en la Bitácora, que solo abre el administrador.
+1. Sube los archivos a la raíz del repositorio reemplazando los anteriores (Add file → Upload files → Commit changes).
+2. Si no ves los cambios, recarga con Ctrl + Shift + R.

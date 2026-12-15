@@ -205,3 +205,28 @@ code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);padding:
 .cal-legend span{display:inline-flex;align-items:center;gap:6px}
 .cal-legend i{width:10px;height:10px;border-radius:3px}
 @media (max-width:900px){.cal-body{grid-template-columns:1fr}.cal-months{display:grid;gap:18px}}
+.pill.open{background:var(--green-soft);color:var(--green)}
+
+/* Mensaje rápido */
+.msgbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.msg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.msgbox .f label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.msgbox input,.msgbox select,.msgbox textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;background:var(--surface);color:var(--ink)}
+.msgbox textarea{min-height:110px;resize:vertical}
+.msgbox input:focus,.msgbox select:focus,.msgbox textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px var(--blue-soft)}
+.lnk{border:0;background:none;color:var(--blue-ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:0}
+.chk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px}
+.msgbox .f label.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:400;color:var(--ink);padding:5px 8px;border-radius:6px;cursor:pointer;margin:0}
+.chk:hover{background:var(--surface-2)}
+.chk input{width:auto;accent-color:var(--blue)}
+.msg-status{font-size:14px;color:var(--ink-2);align-self:center}
+.msg-status.ok{color:var(--green);font-weight:600}.msg-status.err{color:var(--red)}
+.small{font-size:13px}
+@media (max-width:800px){.msg-grid,.chk-grid{grid-template-columns:1fr}}
+
+/* Imagen #SoyUT en el inicio */
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}
+.hero-in>*:not(.soyut){grid-column:1}
+.soyut{grid-column:2;grid-row:1/span 4;margin:0;width:min(360px,30vw);border-radius:14px;overflow:hidden;border:1px solid rgba(157,187,240,.25);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.soyut img{display:block;width:100%;height:auto}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr}.soyut{grid-column:1;grid-row:auto;width:min(360px,100%);margin-top:28px}}

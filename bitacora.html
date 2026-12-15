@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Bitácora IES1SV-26EDS</title>
+<meta name="claude:search" content="Bitácora de tutoría de un grupo universitario: calificaciones parciales, faltas por asignatura, notas de seguimiento y reportes por alumno o por asignatura. Panel de control con alertas de reprobación y asistencia, captura en tablas y respaldo en JSON o CSV.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 :root{
@@ -193,7 +194,7 @@ input.cell:hover{border-color:var(--line-2)} input.cell:focus{border-color:var(-
       </div>
     </div>
     <div class="top-meta">
-      <div class="meta"><b id="hdr-prog">Ingeniería en Energía y Desarrollo Sostenible</b><span id="hdr-periodo">Cuatrimestre SD26 · Vespertino</span></div>
+      <div class="meta"><b id="hdr-prog">Ingeniería en Energía y Desarrollo Sostenible</b><span id="hdr-periodo">Cuatrimestre enero–abril 2027 · Vespertino</span></div>
       <div class="meta"><b id="hdr-tutor">—</b><span>Tutor(a) del grupo</span></div>
       <div class="status"><span class="dot" id="st-dot"></span><span id="st-txt">Conectando…</span></div>
     </div>
@@ -302,6 +303,7 @@ input.cell:hover{border-color:var(--line-2)} input.cell:focus{border-color:var(-
           <button class="btn" onclick="exportCSV()">Exportar concentrado (CSV)</button>
           <button class="btn" onclick="$('imp-file').click()">Restaurar respaldo (JSON)</button><input id="imp-file" type="file" accept=".json,application/json" hidden onchange="importJSON(this.files[0])">
           <button class="btn danger" id="btn-del-ex" onclick="deleteExamples()">Eliminar alumnos de ejemplo</button>
+          <button class="btn pri" id="btn-new-period" onclick="newPeriod()">Iniciar cuatrimestre enero–abril 2027</button>
         </div></div>
     </section>
   </main>
@@ -313,20 +315,12 @@ input.cell:hover{border-color:var(--line-2)} input.cell:focus{border-color:var(-
 <script>
 /* ---------- Seed data (from the official IES1SV-26EDS schedule) ---------- */
 const DAYS=["Lu","Ma","Mi","Ju","Vi"], DAYN={Lu:"Lunes",Ma:"Martes",Mi:"Miércoles",Ju:"Jueves",Vi:"Viernes"};
-const SEED_CONFIG={grupo:"IES1SV-26EDS",programa:"Ingeniería en Energía y Desarrollo Sostenible",periodo:"Cuatrimestre SD26 · Vespertino",tutor:"Aldo Pérez",responsable:"M. Isabel Hernández Nieto",parciales:["Parcial 1","Parcial 2","Parcial 3"],minAprob:8,warnPct:70};
-const SEED_SUBJECTS=[
- {id:"sad",nombre:"Sistemas de Adquisición de Datos",profesor:"Aldo Pérez",horas:5,limite:15,horario:[["Lu",16,18],["Ju",16,18],["Vi",16,17]]},
- {id:"tsf",nombre:"Temas Selectos de Física",profesor:"Sergio Rodríguez",horas:6,limite:18,horario:[["Lu",18,20],["Ma",18,19],["Ju",18,19],["Vi",17,19]]},
- {id:"eq",nombre:"Electroquímica",profesor:"Cassandra Romero",horas:5,limite:15,horario:[["Lu",20,22],["Ma",16,18],["Ju",20,21]]},
- {id:"auee",nombre:"Ahorro y Uso Eficiente de la Energía (Opt. 1)",profesor:"Ángel Marroquín",horas:6,limite:18,horario:[["Ma",19,21],["Mi",20,22],["Ju",19,20],["Vi",19,20]]},
- {id:"hg",nombre:"Habilidades Gerenciales",profesor:"Nancy Maritza",horas:4,limite:12,horario:[["Ma",21,22],["Mi",18,20],["Vi",20,21]]},
- {id:"tut",nombre:"Tutoría (individual y grupal)",profesor:"Aldo Pérez",horas:2,limite:6,horario:[["Mi",16,18]]}
-];
-const SEED_STUDENTS=[
- {id:"ex1",matricula:"2026001",nombre:"Alumno de ejemplo A",correo:"",telefono:"",ejemplo:true,grades:{sad:{0:8.5},tsf:{0:7.2},eq:{0:9},auee:{0:8},hg:{0:9.3},tut:{}},absences:{tsf:[{fecha:"2026-09-08",horas:2,nota:""},{fecha:"2026-09-15",horas:2,nota:""}],eq:[]},needs:[{id:"n1",fecha:"2026-09-10",tipo:"Académica",texto:"Dificultad con derivadas e integrales aplicadas a Física. Acordamos asesoría los miércoles después de Tutoría.",estado:"abierto"}]},
- {id:"ex2",matricula:"2026002",nombre:"Alumno de ejemplo B",correo:"",telefono:"",ejemplo:true,grades:{sad:{0:9.4},tsf:{0:9},eq:{0:8.8},auee:{0:9.5},hg:{0:8.7},tut:{}},absences:{},needs:[]},
- {id:"ex3",matricula:"2026003",nombre:"Alumno de ejemplo C",correo:"",telefono:"",ejemplo:true,grades:{sad:{0:6.8},tsf:{0:6.5},eq:{0:7.9},auee:{0:8.2},hg:{0:8},tut:{}},absences:{sad:[{fecha:"2026-09-03",horas:2,nota:"Trabajo"},{fecha:"2026-09-10",horas:2,nota:""},{fecha:"2026-09-17",horas:2,nota:""},{fecha:"2026-09-24",horas:2,nota:""},{fecha:"2026-10-01",horas:2,nota:""},{fecha:"2026-10-08",horas:2,nota:""}],hg:[{fecha:"2026-09-16",horas:2,nota:""}]},needs:[{id:"n2",fecha:"2026-09-17",tipo:"Asistencia",texto:"Trabaja por la tarde y llega tarde a la primera hora. Se canalizó a Servicios Escolares para revisar cambio de turno.",estado:"abierto"},{id:"n3",fecha:"2026-09-05",tipo:"Administrativa",texto:"Entregó documentación pendiente de inscripción.",estado:"cerrado"}]}
-];
+const PERIODO_ACTUAL="Cuatrimestre enero–abril 2027 · Vespertino";
+const SEED_CONFIG={grupo:"IES1SV-26EDS",programa:"Ingeniería en Energía y Desarrollo Sostenible",periodo:PERIODO_ACTUAL,tutor:"Aldo Pérez",responsable:"Aldo Pérez Villanueva",parciales:["Parcial 1","Parcial 2","Parcial 3"],minAprob:8,warnPct:70};
+/* Horario oficial periodo enero–abril 2027 (aSc Horarios). Límite de faltas = 3 × horas semanales */
+const SEED_SUBJECTS=[{"id": "red", "nombre": "Introducción a las Redes Eléctricas Inteligentes", "profesor": "Aldo Pérez", "horas": 4, "limite": 12, "horario": [["Lu", 20, 22], ["Mi", 19, 20], ["Ju", 16, 17]]}, {"id": "alm", "nombre": "Almacenamiento de Energía", "profesor": "Aldo Pérez", "horas": 4, "limite": 12, "horario": [["Ma", 16, 17], ["Mi", 18, 19], ["Ju", 18, 19], ["Vi", 16, 17]]}, {"id": "aero", "nombre": "Aerogeneradores (Opt. II)", "profesor": "Jorge Muñoz", "horas": 6, "limite": 18, "horario": [["Lu", 18, 20], ["Mi", 20, 22], ["Ju", 20, 22]]}, {"id": "h2", "nombre": "Hidrógeno y Celdas de Combustible", "profesor": "Guadalupe Rivera", "horas": 4, "limite": 12, "horario": [["Ma", 20, 22], ["Ju", 19, 20], ["Vi", 18, 19]]}, {"id": "norm", "nombre": "Normatividad y Sustentabilidad Energética", "profesor": "Carlos Linares", "horas": 4, "limite": 12, "horario": [["Ma", 18, 20], ["Vi", 19, 21]]}, {"id": "ing", "nombre": "Inglés VI", "profesor": "Keyla Hernández", "horas": 5, "limite": 15, "horario": [["Lu", 17, 18], ["Ma", 17, 18], ["Mi", 17, 18], ["Ju", 17, 18], ["Vi", 17, 18]]}, {"id": "tut", "nombre": "Tutoría individual y grupal", "profesor": "Aldo Pérez", "horas": 2, "limite": 6, "horario": [["Lu", 16, 17], ["Mi", 16, 17]]}];
+/* Integrantes del grupo */
+const SEED_STUDENTS=[{"id": "m2024157015", "matricula": "2024157015", "nombre": "ANTONINO HERNÁNDEZ EDGAR", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157014", "matricula": "2024157014", "nombre": "BÁRCENAS MANUEL EDGAR", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157010", "matricula": "2024157010", "nombre": "CALLEJAS CORTÉS DANIEL", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157011", "matricula": "2024157011", "nombre": "CALLEJAS CORTEZ RICARDO", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157008", "matricula": "2024157008", "nombre": "CAMACHO UGALDE JUAN PABLO", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157016", "matricula": "2024157016", "nombre": "DOMÍNGUEZ BAUTISTA KEVIN YAIR", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157003", "matricula": "2024157003", "nombre": "HERNÁNDEZ LEAL BELÉN", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157002", "matricula": "2024157002", "nombre": "HERNÁNDEZ VERA EMILIANO", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157009", "matricula": "2024157009", "nombre": "LIRA ZACARÍAS VÍCTOR MANUEL", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157019", "matricula": "2024157019", "nombre": "MEJÍA GONZÁLEZ MARÍA ABIGAIL", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157013", "matricula": "2024157013", "nombre": "PADILLA RAMOS GIOVANNA", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157005", "matricula": "2024157005", "nombre": "RAZO BALDERAS DANTE", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157020", "matricula": "2024157020", "nombre": "REYES BASURTO MARCO ANTONIO", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157017", "matricula": "2024157017", "nombre": "TENORIO DANIEL ISMERAI EUNICE", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}, {"id": "m2024157006", "matricula": "2024157006", "nombre": "UGALDE LOZANO MARÍA DEL CARMEN", "correo": "", "telefono": "", "grades": {}, "absences": {}, "needs": []}];
 
 /* ---------- State & storage ---------- */
 let S={config:null,subjects:[],students:[]};
@@ -503,15 +497,16 @@ function renderConfig(){
 function setGrade(sid,suid,i,val){const st=structuredClone(S.students.find(s=>s.id===sid));if(!st)return;st.grades=st.grades||{};st.grades[suid]=st.grades[suid]||{};if(val===""||val==null)delete st.grades[suid][i];else{let v=Number(val);if(isNaN(v))return;v=Math.max(0,Math.min(10,v));st.grades[suid][i]=v}putStudent(st)}
 function delAbs(sid,suid,fecha,horas,idx){const st=structuredClone(S.students.find(s=>s.id===sid));const arr=((st.absences||{})[suid]||[]).slice().sort((a,b)=>a.fecha<b.fecha?-1:1);arr.splice(idx,1);st.absences[suid]=arr;putStudent(st);toast("Falta eliminada")}
 function toggleNeed(sid,nid){const st=structuredClone(S.students.find(s=>s.id===sid));const n=(st.needs||[]).find(x=>x.id===nid);if(!n)return;n.estado=n.estado==="cerrado"?"abierto":"cerrado";putStudent(st)}
-function delNeed(sid,nid){if(!confirm("¿Quitar esta nota de seguimiento?"))return;const st=structuredClone(S.students.find(s=>s.id===sid));st.needs=(st.needs||[]).filter(x=>x.id!==nid);putStudent(st)}
-function confirmDelStudent(id){const st=S.students.find(s=>s.id===id);if(confirm(`¿Eliminar a ${st.nombre} y todo su historial? Esta acción no se puede deshacer.`)){delStudent(id);go("alumnos");toast("Alumno eliminado")}}
-function confirmDelSubject(id){const su=S.subjects.find(s=>s.id===id);if(confirm(`¿Quitar la asignatura ${su.nombre}? Las calificaciones y faltas capturadas en ella dejarán de mostrarse.`)){delSubject(id);currentSubject=null;toast("Asignatura eliminada")}}
-async function deleteExamples(){const ex=S.students.filter(s=>s.ejemplo);if(!ex.length)return;if(!confirm(`Se eliminarán ${ex.length} alumnos de ejemplo.`))return;for(const s of ex)await delStudent(s.id);toast("Ejemplos eliminados")}
+async function delNeed(sid,nid){if(!await ask("¿Quitar esta nota de seguimiento?","Quitar"))return;const st=structuredClone(S.students.find(s=>s.id===sid));st.needs=(st.needs||[]).filter(x=>x.id!==nid);putStudent(st)}
+async function confirmDelStudent(id){const st=S.students.find(s=>s.id===id);if(await ask(`¿Eliminar a ${st.nombre} y todo su historial? Esta acción no se puede deshacer.`)){delStudent(id);go("alumnos");toast("Alumno eliminado")}}
+async function confirmDelSubject(id){const su=S.subjects.find(s=>s.id===id);if(await ask(`¿Quitar la asignatura ${su.nombre}? Las calificaciones y faltas capturadas en ella dejarán de mostrarse.`)){delSubject(id);currentSubject=null;toast("Asignatura eliminada")}}
+async function deleteExamples(){const ex=S.students.filter(s=>s.ejemplo);if(!ex.length)return;if(!await ask(`Se eliminarán ${ex.length} alumnos de ejemplo.`,"Eliminar"))return;for(const s of ex)await delStudent(s.id);toast("Ejemplos eliminados")}
 function saveConfig(){const c={...cfg()};c.grupo=$("cfg-grupo").value.trim()||c.grupo;c.programa=$("cfg-prog").value.trim();c.periodo=$("cfg-periodo").value.trim();c.tutor=$("cfg-tutor").value.trim();c.responsable=$("cfg-resp").value.trim();const P=$("cfg-parciales").value.split(",").map(s=>s.trim()).filter(Boolean);if(P.length)c.parciales=P;c.minAprob=Number($("cfg-min").value)||8;c.warnPct=Number($("cfg-warnpct").value)||70;S.config=c;document.activeElement.blur();putConfig();toast("Configuración guardada")}
 
 /* ---------- Forms (modal) ---------- */
 function openModal(title,html){$("m-title").textContent=title;$("m-body").innerHTML=html;$("modal").classList.add("on");const f=$("m-body").querySelector("input,select,textarea");if(f)setTimeout(()=>f.focus(),30)}
 function closeModal(){$("modal").classList.remove("on")}
+function ask(msg,ok){return new Promise(res=>{openModal("Confirmar",`<p style="margin:0 0 16px">${esc(msg)}</p><div class="actions"><button class="btn pri" id="ask-ok">${esc(ok||"Continuar")}</button><button class="btn" id="ask-no">Cancelar</button></div>`);$("ask-ok").onclick=()=>{closeModal();res(true)};$("ask-no").onclick=()=>{closeModal();res(false)}})}
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
@@ -581,7 +576,18 @@ async function copyReport(){const t=$("rep-view").innerText;try{await navigator.
 async function exportJSON(){try{await saveFile(`respaldo-${cfg().grupo}-${today()}.json`,JSON.stringify(S,null,2),"application/json");toast("Respaldo guardado")}catch(e){if(e&&e.code!=="declined")toast("No se pudo descargar")}}
 async function exportCSV(){const P=cfg().parciales;const head=["Matrícula","Alumno",...S.subjects.flatMap(s=>[...P.map(p=>`${short(s)} ${p}`),`${short(s)} Prom`,`${short(s)} Faltas h`]),"Promedio","Faltas h","Seguimientos abiertos"];const rows=sortedStudents().map(st=>[st.matricula,st.nombre,...S.subjects.flatMap(su=>{const g=(st.grades||{})[su.id]||{};return [...P.map((_,i)=>g[i]??""),fmt1(subjAvg(st,su.id)),absHours(st,su.id)]}),fmt1(stAvg(st)),absTotal(st),openNeeds(st)]);const csv="﻿"+[head,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\r\n");try{await saveFile(`concentrado-${cfg().grupo}-${today()}.csv`,csv,"text/csv;charset=utf-8");toast("CSV guardado")}catch(e){if(e&&e.code!=="declined")toast("No se pudo descargar")}}
 
-async function importJSON(file){if(!file)return;try{const d=JSON.parse(await file.text());if(!d||!Array.isArray(d.students)||!Array.isArray(d.subjects))throw 0;if(!confirm(`Se reemplazarán los datos actuales por el respaldo (${d.students.length} alumnos, ${d.subjects.length} asignaturas).`))return;S=d;if(db){await db.doc("config/group").set(S.config);for(const s of S.subjects)await db.doc("subjects/"+s.id).set(s);for(const s of S.students)await db.doc("students/"+s.id).set(s)}else saveLocal();renderAll();toast("Respaldo restaurado")}catch(e){toast("El archivo no es un respaldo válido")}$("imp-file").value=""}
+async function importJSON(file){if(!file)return;try{const d=JSON.parse(await file.text());if(!d||!Array.isArray(d.students)||!Array.isArray(d.subjects))throw 0;if(!await ask(`Se reemplazarán los datos actuales por el respaldo (${d.students.length} alumnos, ${d.subjects.length} asignaturas).`))return;S=d;if(db){await db.doc("config/group").set(S.config);for(const s of S.subjects)await db.doc("subjects/"+s.id).set(s);for(const s of S.students)await db.doc("students/"+s.id).set(s)}else saveLocal();renderAll();toast("Respaldo restaurado")}catch(e){toast("El archivo no es un respaldo válido")}$("imp-file").value=""}
+async function newPeriod(){
+  if(cfg().periodo===PERIODO_ACTUAL&&!await ask("La bitácora ya está en el periodo "+PERIODO_ACTUAL+". ¿Reiniciarlo de todas formas?"))return;
+  if(!await ask("Se descargará primero un respaldo del cuatrimestre actual. Después se cargarán las asignaturas del nuevo horario y se vaciarán calificaciones y faltas. Los alumnos y sus notas de seguimiento se conservan. ¿Continuar?"))return;
+  try{await exportJSON()}catch(e){}
+  S.config={...cfg(),periodo:PERIODO_ACTUAL};await putConfig();
+  for(const su of [...S.subjects])if(!SEED_SUBJECTS.some(x=>x.id===su.id))await delSubject(su.id);
+  for(const su of SEED_SUBJECTS)await putSubject(JSON.parse(JSON.stringify(su)));
+  for(const st of [...S.students]){if(st.ejemplo){await delStudent(st.id);continue}const x=structuredClone(st);x.grades={};x.absences={};await putStudent(x)}
+  for(const a of SEED_STUDENTS)if(!S.students.some(st=>st.matricula===a.matricula))await putStudent(JSON.parse(JSON.stringify(a)));
+  currentSubject=null;renderAll();toast("Cuatrimestre enero–abril 2027 iniciado");
+}
 init();
 </script>
 
