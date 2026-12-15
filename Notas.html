@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Notas · consulta técnica</title>
+<meta name="claude:search" content="Página de consulta técnica organizada como un plano cartesiano de cuatro cuadrantes: Tech, Academic, Multimedia y ARK Tools. Cada cuadrante tiene una lista editable de diez sitios de consulta y un bloc de anotaciones que se guarda solo. Fondo azul marino con ejes rojo y azul.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0B1F3A;--bg2:#10294C;--card:#132E55;--card2:#183763;--line:#2A4A7A;--ink:#EAF1FB;--ink2:#B5C7E3;--ink3:#7F97BD;--blue:#4C8DFF;--red:#E84A5F;--ok:#5FD39A;
+ --disp:"Outfit",system-ui,"Segoe UI",Arial,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+a{color:#9CC0FF}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0}
+.sub{color:var(--ink2);margin:6px 0 0}
+.st{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2)}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--ink3)}
+.st.cloud i{background:var(--ok)}.st.local i{background:#F2B544}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--blue)}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#06142B}
+
+/* Plano cartesiano */
+.plane{position:relative;max-width:1240px;margin:18px auto 40px;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"q2 q1" "q3 q4";gap:44px}
+.plane::before,.plane::after{content:"";position:absolute;pointer-events:none;z-index:0}
+.plane::before{left:20px;right:20px;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,var(--blue),var(--red))} /* eje x */
+.plane::after{top:-6px;bottom:-6px;left:50%;width:2px;margin-left:-1px;background:linear-gradient(180deg,var(--red),var(--blue))}  /* eje y */
+.ax{position:absolute;z-index:1;font-family:var(--mono);font-size:13px;color:var(--ink3)}
+.ax.x{right:22px;top:calc(50% + 6px)}.ax.y{left:calc(50% + 8px);top:-6px}.ax.o{left:calc(50% + 8px);top:calc(50% + 6px)}
+.q{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px}
+.q1{grid-area:q1}.q2{grid-area:q2}.q3{grid-area:q3}.q4{grid-area:q4}
+.qh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.qh h2{font-family:var(--disp);font-size:26px;font-weight:700;margin:0;display:flex;align-items:baseline;gap:10px}
+.qh h2 b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink3)}
+.sign{font-family:var(--mono);font-size:13px;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q1 h2{color:#8FB6FF}.q2 h2{color:#FF8E9C}.q3 h2{color:#C9A6FF}.q4 h2{color:#7FE0B5}
+h3{font-family:var(--disp);font-size:13px;font-weight:600;color:var(--ink3);margin:0 0 6px;letter-spacing:.02em}
+ol.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;counter-reset:n}
+ol.links li{counter-increment:n;display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;background:var(--bg2);min-height:38px}
+ol.links li::before{content:counter(n);font-family:var(--mono);font-size:12px;color:var(--ink3);text-align:right}
+ol.links li.empty{background:transparent;border:1px dashed var(--line)}
+ol.links li.empty span{color:var(--ink3);font-size:14px}
+ol.links a{font-weight:500;font-size:14.5px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ol.links a:hover{text-decoration:underline}
+ol.links small{display:block;color:var(--ink3);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:13px;padding:4px 6px;border-radius:6px;min-height:30px}
+.ed:hover{color:var(--ink);background:var(--card2)}
+textarea.notes{width:100%;min-height:150px;resize:vertical;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;line-height:1.5}
+textarea.notes:focus{outline:0;border-color:var(--blue)}
+.saved{font-size:12px;color:var(--ink3);text-align:right;min-height:1.2em;margin-top:4px}
+
+/* Diálogo */
+.dlg{position:fixed;inset:0;background:rgba(3,10,22,.7);display:none;align-items:flex-start;justify-content:center;padding:60px 16px;z-index:20}
+.dlg.on{display:flex}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(480px,100%);display:flex;flex-direction:column;gap:12px}
+.box h4{font-family:var(--disp);font-size:18px;margin:0}
+.box label{font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:5px}
+.box input{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px}
+.box .row{display:flex;gap:8px;flex-wrap:wrap}
+.err{color:#FF9AA8;font-size:13px;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.on{opacity:1}
+@media (max-width:860px){
+ .plane{grid-template-columns:1fr;grid-template-areas:"q1" "q2" "q3" "q4";gap:16px}
+ .plane::before,.plane::after,.ax{display:none}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style></head>
+<body>
+<header>
+ <div><h1>Plano de consulta técnica</h1><p class="sub">Esta página es de consulta técnica. Cada cuadrante guarda tus sitios de referencia y tus anotaciones.</p></div>
+ <div class="tools"><span class="st" id="st"><i></i><span>Conectando…</span></span>
+  <button class="btn sm" id="sync" type="button">Sincronizar</button>
+  <button class="btn sm" id="exp" type="button">Exportar respaldo</button>
+  <button class="btn sm" id="imp" type="button">Restaurar respaldo</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
+</header>
+
+<main class="plane" id="plane">
+ <span class="ax y">y</span><span class="ax x">x</span><span class="ax o">0</span>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="box">
+ <h4 id="dlg-t">Sitio de consulta</h4>
+ <label>Nombre<input id="f-n" maxlength="80" placeholder="Ej. Norma Oficial Mexicana NOM-001-SEDE"></label>
+ <label>Dirección (URL)<input id="f-u" inputmode="url" placeholder="https://…"></label>
+ <label>Nota breve (opcional)<input id="f-d" maxlength="120" placeholder="Para qué la consulto"></label>
+ <div class="err" id="f-e"></div>
+ <div class="row"><button class="btn pri" id="f-ok" type="button">Guardar</button><button class="btn" id="f-no" type="button">Cancelar</button><button class="btn" id="f-del" type="button" style="margin-left:auto">Vaciar espacio</button></div>
+</div></div>
+<div class="dlg" id="kdlg" role="dialog" aria-modal="true" aria-labelledby="k-t"><div class="box">
+ <h4 id="k-t">Clave de acceso</h4>
+ <p style="margin:0;color:var(--ink2);font-size:14px">Escribe la clave que pusiste en tu script de Google. Este navegador la recordará.</p>
+ <label>Clave<input id="k-v" type="password" autocomplete="current-password"></label>
+ <div class="err" id="k-e"></div>
+ <div class="row"><button class="btn pri" id="k-ok" type="button">Entrar</button><button class="btn" id="k-no" type="button">Usar sin sincronizar</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ===== Pega aquí la URL de tu aplicación web de Google Apps Script (termina en /exec) ===== */
+const SCRIPT_URL='';
+/* ========================================================================================== */
+const Q=[
+ {id:'tech',n:'Tech',r:'I',sign:'(+, +)',cls:'q1'},
+ {id:'academic',n:'Academic',r:'II',sign:'(−, +)',cls:'q2'},
+ {id:'multimedia',n:'Multimedia',r:'III',sign:'(−, −)',cls:'q3'},
+ {id:'ark',n:'ARK Tools',r:'IV',sign:'(+, −)',cls:'q4'}];
+const SLOTS=10, LS='consulta-tecnica-cuadrantes', LK='consulta-tecnica-clave';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D={};Q.forEach(q=>D[q.id]={notes:'',links:[]});
+let KEY='';try{KEY=localStorage.getItem(LK)||''}catch(e){}
+let online=false;
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+function setSt(k,t){const s=$('st');s.className='st '+k;s.querySelector('span').textContent=t}
+function safeUrl(u){u=String(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return ''}}
+function clean(x){return {notes:String((x&&x.notes)||''),links:((x&&x.links)||[]).slice(0,SLOTS).map(l=>l&&l.url?{name:String(l.name||''),url:safeUrl(l.url),desc:String(l.desc||'')}:null)}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}}
+
+/* ---- Google Sheets ---- */
+async function pull(){
+ const r=await fetch(SCRIPT_URL+'?clave='+encodeURIComponent(KEY),{cache:'no-store'});const j=await r.json();
+ if(!j.ok)throw new Error(j.error==='clave'?'clave':'servidor');return j.data||{}}
+async function push(id){
+ const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({clave:KEY,id,data:D[id]})});const j=await r.json();
+ if(!j.ok)throw new Error(j.error||'servidor')}
+async function save(id,quiet){
+ saveLocal();
+ if(!online){if(!quiet)toast('Guardado solo en este navegador');return true}
+ try{await push(id);if(!quiet)toast('Guardado');return true}
+ catch(e){setSt('local','Sin conexión · guardado en este navegador');online=false;toast('No se pudo guardar en Google Sheets; quedó en este navegador');return true}}
+async function connect(){
+ if(!SCRIPT_URL){setSt('local','Sin configurar · guardado en este navegador');return}
+ if(!KEY){askKey();return}
+ setSt('','Conectando con Google Sheets…');
+ try{const data=await pull();
+  const has=Object.keys(data).length>0;
+  if(has){Q.forEach(q=>{if(data[q.id])D[q.id]=clean(data[q.id])})}
+  online=true;saveLocal();render();setSt('cloud','Sincronizado con Google Sheets');
+  if(!has){for(const q of Q)await push(q.id)} // primera vez: sube lo que hubiera en este navegador
+ }catch(e){
+  if(e.message==='clave'){try{localStorage.removeItem(LK)}catch(_){}KEY='';askKey('La clave no coincide con la del script.');return}
+  online=false;setSt('local','Sin conexión · guardado en este navegador')}}
+
+/* ---- Clave ---- */
+function askKey(msg){$('k-e').textContent=msg||'';$('k-v').value='';$('kdlg').classList.add('on');setTimeout(()=>$('k-v').focus(),30)}
+$('k-ok').onclick=()=>{const v=$('k-v').value.trim();if(!v){$('k-e').textContent='Escribe la clave.';return}KEY=v;try{localStorage.setItem(LK,v)}catch(e){}$('kdlg').classList.remove('on');connect()};
+$('k-v').addEventListener('keydown',e=>{if(e.key==='Enter')$('k-ok').click()});
+$('k-no').onclick=()=>{$('kdlg').classList.remove('on');setSt('local','Sin sincronizar · guardado en este navegador')};
+$('sync').onclick=()=>connect();
+
+/* ---- Render ---- */
+function render(){
+ const P=$('plane');[...P.querySelectorAll('.q')].forEach(e=>e.remove());
+ for(const q of Q){
+  const s=document.createElement('section');s.className='q '+q.cls;s.id='q-'+q.id;
+  s.innerHTML=`<div class="qh"><h2>${esc(q.n)} <b>${q.r}</b></h2><span class="sign" title="Signos de (x, y) en el cuadrante ${q.r}">${q.sign}</span></div>
+   <div><h3>Sitios de consulta</h3><ol class="links" id="l-${q.id}"></ol></div>
+   <div><h3><label for="n-${q.id}">Anotaciones</label></h3><textarea class="notes" id="n-${q.id}" placeholder="Escribe aquí; se guarda solo."></textarea><div class="saved" id="s-${q.id}"></div></div>`;
+  P.appendChild(s);
+  const ta=s.querySelector('textarea');ta.value=D[q.id].notes||'';
+  let t;ta.addEventListener('input',()=>{$('s-'+q.id).textContent='Escribiendo…';clearTimeout(t);t=setTimeout(async()=>{D[q.id].notes=ta.value;await save(q.id,true);$('s-'+q.id).textContent=(online?'Guardado ':'Guardado en este navegador ')+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})},900)});
+  renderLinks(q.id)}
+}
+function renderLinks(id){
+ const L=D[id].links||[];let h='';
+ for(let i=0;i<SLOTS;i++){const x=L[i];
+  h+=x&&x.url?`<li><span><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name||x.url)}</a>${x.desc?`<small>${esc(x.desc)}</small>`:''}</span><button class="ed" type="button" data-q="${id}" data-i="${i}" aria-label="Editar sitio ${i+1}">Editar</button></li>`
+   :`<li class="empty"><span>Espacio libre</span><button class="ed" type="button" data-q="${id}" data-i="${i}" aria-label="Agregar sitio ${i+1}">+ Agregar</button></li>`}
+ $('l-'+id).innerHTML=h}
+
+/* ---- Diálogo de sitio ---- */
+let cur=null;
+function openDlg(id,i){cur={id,i};const x=(D[id].links||[])[i]||{};$('f-n').value=x.name||'';$('f-u').value=x.url||'';$('f-d').value=x.desc||'';$('f-e').textContent='';$('dlg-t').textContent=(Q.find(q=>q.id===id).n)+' · sitio '+(i+1);$('dlg').classList.add('on');setTimeout(()=>$('f-n').focus(),30)}
+function closeDlg(){$('dlg').classList.remove('on');cur=null}
+document.addEventListener('click',e=>{const b=e.target.closest('.ed');if(b)openDlg(b.dataset.q,+b.dataset.i)});
+$('f-no').onclick=closeDlg;$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+$('f-ok').onclick=async()=>{const u=safeUrl($('f-u').value);if(!u){$('f-e').textContent='Escribe una dirección válida que empiece con http:// o https://';return}
+ const L=D[cur.id].links=D[cur.id].links||[];while(L.length<SLOTS)L.push(null);L[cur.i]={name:$('f-n').value.trim(),url:u,desc:$('f-d').value.trim()};
+ const id=cur.id;closeDlg();renderLinks(id);await save(id)};
+$('f-del').onclick=async()=>{const L=D[cur.id].links||[];L[cur.i]=null;const id=cur.id;closeDlg();renderLinks(id);await save(id)};
+
+/* ---- Respaldo ---- */
+$('exp').onclick=()=>{const name='consulta-tecnica-'+new Date().toLocaleDateString('en-CA')+'.json',data=JSON.stringify(D,null,2);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('Respaldo listo')};
+$('imp').onclick=()=>$('impf').click();
+$('impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());for(const q of Q){if(x[q.id]){D[q.id]=clean(x[q.id]);await save(q.id,true)}}render();toast('Respaldo restaurado')}catch(err){toast('El archivo no es un respaldo válido')}e.target.value=''};
+
+/* ---- Inicio ---- */
+try{const r=localStorage.getItem(LS);if(r){const x=JSON.parse(r);Q.forEach(q=>{if(x[q.id])D[q.id]=clean(x[q.id])})}}catch(e){}
+render();connect();
+}
+</script>
+</body></html>
